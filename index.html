@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La quête des verbes</title>
+<meta name="claude:search" content="Jeu éducatif de français aux couleurs pastel pour des enfants du CP au CM1, avec un profil par enfant et un espace parents : une quête guidée en 5 mondes avec leçons courtes, quiz sur le verbe, le sujet, les pronoms, l'infinitif, les groupes et le présent, et épreuves d'évolution. Chaque joueur a son profil et fait éclore une créature inventée qui évolue, reçoit des équipements et devient plus ou moins légendaire selon ses étoiles et sa régularité.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#efebff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quête des verbes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5fc;--card:#fff;--ink:#2d3150;--mute:#6b6f8a;--line:#ebe7f5;--lav:#efebff;--mint:#e0f5ea;--peach:#ffeadf;--butter:#fff5d1;--sky:#e5f0ff;--focus:#ff7a59;--focus2:#e0603f;--hl:#ffd84d;--ok:#2fb67c;--ko:#ef6b5b;--sh:0 2px 14px #2d31500f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.55 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--hl);outline-offset:2px}
+.hidden{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:20px}
+.card{background:var(--card);border-radius:28px;padding:28px;box-shadow:var(--sh)}
+.big{display:block;width:100%;background:var(--focus);color:#fff;font-weight:600;font-size:23px;padding:18px 22px;border-radius:22px;box-shadow:0 4px 0 var(--focus2);transition:transform .08s}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--focus2)}
+.big small{display:block;font-size:16px;font-weight:400;opacity:.92}
+.soft{background:var(--lav);border-radius:18px;padding:14px 18px;font-size:19px;font-weight:500}
+.chipb{background:var(--card);border-radius:16px;padding:8px 16px;font-size:17px;box-shadow:var(--sh);color:var(--mute)}
+.petsvg{width:100%;height:100%;display:block;overflow:visible}
+img.petsvg{object-fit:contain;object-position:50% 100%;-webkit-user-drag:none;user-select:none}
+.aura{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55;transform:scale(1.06)}}
+.spark{animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.hop{animation:hop .6s}
+@keyframes hop{30%{transform:translateY(-16px) rotate(-6deg)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.land{min-height:100vh;background:linear-gradient(180deg,#e9e4ff 0%,#f6f0ff 45%,#fff3ea 100%);position:relative;overflow:hidden}
+.land .wrap{position:relative;z-index:1;padding-top:34px}
+.scene{position:absolute;inset:auto 0 0 0;height:240px;z-index:0;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.sky2{position:absolute;inset:0 0 auto 0;height:220px;z-index:0;pointer-events:none}
+.sky2 svg{width:100%;height:100%}
+.land .wrap>p,.land .ptitle{text-align:center}
+.hello2{font-size:19px;color:var(--mute);margin:0}
+.ptitle{font-size:clamp(34px,6vw,56px);font-weight:600;margin:4px 0 6px;line-height:1.05;color:#3a3570}
+.psub{color:var(--mute);margin:0 0 30px;font-size:21px}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),330px));gap:22px;justify-content:center}
+.pcard{background:#ffffffe6;border-radius:32px;padding:0 0 22px;box-shadow:0 8px 30px #5b4fa01a;display:grid;justify-items:center;gap:6px;text-align:center;border:3px solid transparent;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 14px 34px #5b4fa026}
+.pcard .band{width:100%;height:96px;margin-bottom:-74px}
+.pcard .pp{width:150px;height:150px;background:#fff;border-radius:50%;box-shadow:0 4px 16px #5b4fa014;position:relative}
+.pcard:hover .pp svg{animation:hop .6s}
+.pcard b{font-size:30px;font-weight:600;margin-top:6px;color:#3a3570}
+.tag{display:inline-block;border-radius:12px;padding:3px 12px;font-size:15px;color:var(--ink)}
+.pcard .mini2{width:72%;display:grid;gap:4px;margin-top:6px}
+.pcard .mb{height:8px;background:#f0edf8;border-radius:6px;overflow:hidden}.pcard .mb i{display:block;height:100%;background:#93d8b8;border-radius:6px}
+.pcard small{color:var(--mute);font-size:15px}
+.pcard .go2{margin-top:10px;background:var(--focus);color:#fff;border-radius:16px;padding:8px 22px;font-weight:600;font-size:18px;box-shadow:0 3px 0 var(--focus2)}
+.parlink{display:flex;align-items:center;gap:8px;margin:34px auto 0;background:#ffffffb3;border-radius:16px;padding:10px 18px;font-size:16px;color:var(--mute)}
+.parlink svg{width:18px;height:18px}
+</style>
+<section id="players" class="hidden land">
+  <div class="sky2"><svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="#fff" opacity=".85"><ellipse cx="160" cy="70" rx="70" ry="22"/><ellipse cx="205" cy="55" rx="45" ry="24"/><ellipse cx="980" cy="95" rx="80" ry="22"/><ellipse cx="1030" cy="80" rx="48" ry="24"/><ellipse cx="620" cy="40" rx="50" ry="14"/></g>
+    <g fill="#ffd84d" opacity=".55"><path d="M420 60l4 9 10 1-8 6 3 10-9-5-9 5 3-10-8-6 10-1z"/><path d="M820 130l3 7 7 .5-5.5 4.5 2 7-6.5-4-6.5 4 2-7-5.5-4.5 7-.5z"/><path d="M90 150l3 6 6 .5-5 4 2 6-6-3.5-6 3.5 2-6-5-4 6-.5z"/></g>
+  </svg></div>
+  <div class="scene"><svg viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 C200 90 380 120 560 140 C760 165 900 80 1200 120 L1200 240 L0 240Z" fill="#dff3e8"/>
+    <path d="M0 190 C220 150 420 175 640 185 C860 195 1000 150 1200 170 L1200 240 L0 240Z" fill="#cdebdc"/>
+    <g fill="#bfe3cf"><circle cx="140" cy="168" r="16"/><circle cx="162" cy="160" r="20"/><circle cx="1050" cy="150" r="18"/><circle cx="1075" cy="142" r="22"/></g>
+  </svg></div>
+  <div class="wrap">
+    <p class="hello2" id="hello2"></p>
+    <h1 class="ptitle">La quête des verbes</h1>
+    <p class="psub">Qui joue aujourd’hui ?</p>
+    <div class="plist" id="plist"></div>
+    <button class="parlink" id="parB">Espace parents</button>
+  </div>
+</section>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.top h1{font-size:clamp(24px,3.6vw,32px);line-height:1.1;margin:0;flex:1;font-weight:600}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;background:var(--lav);border-radius:32px;padding:30px}
+.pet{width:clamp(180px,28vw,250px);aspect-ratio:1;border-radius:50%;background:#ffffffa0;cursor:pointer}
+.pname{font-size:clamp(30px,5vw,42px);font-weight:600;line-height:1.1}
+.psp{font-size:18px;color:var(--mute);margin-bottom:14px}
+.rar{font-size:17px;color:var(--mute);margin-bottom:6px}
+.rb{display:inline-block;border-radius:12px;padding:2px 12px;font-weight:600;margin-right:8px;color:var(--ink)}
+.qbar{position:relative;height:10px;background:#fff;border-radius:8px;margin:4px 0 20px}
+.qbar i{display:block;height:100%;border-radius:8px;background:#bcaef5;transition:width .8s}
+.qbar s{position:absolute;top:-3px;width:2px;height:16px;background:#d3cbef}
+.lbl{font-size:15px;color:var(--mute);margin-bottom:4px}
+.gbar{height:10px;background:#fff;border-radius:8px;overflow:hidden}
+.gfill{height:100%;background:#93d8b8;border-radius:8px;transition:width .8s}
+.gline{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:17px;color:var(--mute);margin:8px 0 22px}
+.gline b{font-size:22px;color:var(--ink);font-weight:600}
+@media(max-width:640px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px}.hero>div{width:100%}.gline{justify-content:center}}
+</style>
+<section id="home" class="hidden"><div class="wrap">
+  <div class="tban hidden" id="tban">Mode test : rien n’est enregistré<button class="chipb" id="tquit">Retour à l’espace parents</button></div>
+  <div class="top"><h1>La quête des verbes</h1><button class="chipb" id="who"></button><button class="chipb" id="snd"></button></div>
+  <div class="hero">
+    <div class="pet" id="pet" title="Ta créature"></div>
+    <div>
+      <div class="pname" id="pname"></div>
+      <div class="psp" id="psp"></div>
+      <div class="rar" id="rar"></div>
+      <div class="evoline" id="evoline"></div>
+      <div class="qbar"><i id="qfill" style="width:0"></i><s style="left:45%"></s><s style="left:70%"></s><s style="left:88%"></s></div>
+      <div class="lbl">Avancée de la quête</div>
+      <div class="gbar"><div class="gfill" id="gfill" style="width:0"></div></div>
+      <div class="gline"><b id="gpct">0%</b><span id="streak"></span></div>
+      <button id="go" class="big"></button>
+    </div>
+  </div>
+
+<style>
+.tip{font-size:19px;margin:24px 0 8px;background:var(--butter);border-radius:22px;padding:18px 22px}
+.world{margin:34px 0}
+.world h3{font-size:clamp(21px,2.8vw,26px);margin:0 0 14px;font-weight:600}
+.world h3 span{color:var(--mute);font-weight:400;font-size:17px;display:block}
+.world.lk{opacity:.5}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.node{background:var(--card);border-radius:22px;padding:16px 8px 12px;display:grid;justify-items:center;align-content:start;gap:4px;box-shadow:var(--sh);border:3px solid transparent}
+.node .ni{width:44px;height:44px;border-radius:50%;background:var(--lav);display:grid;place-items:center;font-weight:600;font-size:20px}
+.node .ni svg{width:22px;height:22px}
+.node .nn{font-size:15px;line-height:1.25;text-align:center}
+.node .ns{color:#e5b11a;letter-spacing:2px;font-size:16px}
+.node.done .ni{background:var(--mint)}
+.node.boss{background:var(--peach)}.node.boss .ni{background:#fff}
+.node.cur{border-color:var(--focus)}.node.cur .ni{background:var(--focus);color:#fff}
+.node.lock{box-shadow:none;background:transparent;border:2px dashed #ddd8ec}.node.lock .ni{background:transparent;color:#b9b6cc}
+@media(max-width:640px){.path{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sec{font-size:clamp(21px,2.8vw,26px);margin:40px 0 14px;font-weight:600}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.slot{background:var(--card);border-radius:20px;padding:14px 10px;display:grid;justify-items:center;text-align:center;gap:4px;box-shadow:var(--sh)}
+.slot span{font-size:30px}.slot small{font-size:14px;line-height:1.25}
+.slot.off{background:transparent;box-shadow:none;border:2px dashed #ddd8ec}.slot.off span{filter:grayscale(1);opacity:.25}.slot.off small{color:var(--mute)}
+.lessons{display:flex;flex-wrap:wrap;gap:10px}
+.lb{background:var(--card);border-radius:16px;padding:10px 16px;font-size:18px;box-shadow:var(--sh)}
+.parents{margin:40px 0 30px;font-size:17px;background:var(--card);border-radius:24px;padding:20px 24px;box-shadow:var(--sh)}
+.parents summary{font-weight:600;cursor:pointer;font-size:19px}
+.parents li{margin:6px 0}
+.sync{color:var(--mute);font-size:16px}
+.reset{background:var(--lav);border-radius:14px;padding:10px 16px;margin:8px 8px 0 0;font-size:17px}
+</style>
+  <div class="tip" id="tip"></div>
+  <div id="map"></div>
+  <h2 class="sec">L’équipement</h2>
+  <div class="inv" id="inv"></div>
+  <h2 class="sec">Mes leçons</h2>
+  <div class="lessons" id="lessons"></div>
+</div></section>
+
+<style>
+.tban{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--butter);border-radius:18px;padding:10px 16px;margin-bottom:12px;font-size:17px}
+.pegg{width:100%;height:100%;display:grid;place-items:center;font-size:44px;color:#c9c2e6;font-weight:600}
+.pcard.par{background:var(--butter)}.ppar{display:grid;place-items:center;color:#b6a77a}.ppar svg{width:44px;height:44px}
+.spk{background:var(--focus);color:#fff;border-radius:18px;padding:12px 22px;font-size:22px;font-weight:600;box-shadow:0 4px 0 var(--focus2)}
+.ptest{background:var(--sky);box-shadow:none;margin-bottom:24px}.ptest h2{margin:0 0 6px;font-weight:600}
+.kc{margin:24px 0}
+.kh{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
+.kp{width:96px;height:96px;background:var(--lav);border-radius:50%}
+.kh h2{margin:0;font-size:30px;font-weight:600}
+.mut{color:var(--mute);font-size:16px;font-weight:400}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.kpis div{background:var(--bg);border-radius:18px;padding:12px;text-align:center}
+.kpis b{display:block;font-size:26px;font-weight:600}.kpis small{color:var(--mute);font-size:15px}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kc h3{font-size:19px;margin:22px 0 8px;font-weight:600}
+.d14{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;max-width:460px}
+.d14 i{aspect-ratio:1;border-radius:6px;background:var(--line)}.d14 i.on{background:#93d8b8}
+.wk{margin:0;padding-left:22px;font-size:18px}
+.acc{display:grid;gap:8px}
+.ar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 52px 60px;gap:10px;align-items:center;font-size:16px}
+.ab{height:12px;background:var(--bg);border-radius:8px;overflow:hidden}.ab i{display:block;height:100%;border-radius:8px}
+.ar small{color:var(--mute)}
+.scroll{overflow-x:auto}
+.lt{border-collapse:collapse;width:100%;font-size:16px}.lt th{text-align:left;color:var(--mute);font-weight:500}.lt td,.lt th{padding:6px 8px;border-bottom:1px solid var(--line)}
+.kact{display:flex;flex-wrap:wrap;margin-top:18px}
+.pact{display:flex;flex-wrap:wrap;margin:10px 0}
+.pvrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:10px 0;background:var(--bg);border-radius:16px;padding:8px}
+.pv{display:grid;justify-items:center}.pv svg{width:100%;height:auto;aspect-ratio:1}.pv small{font-size:13px;color:var(--mute)}
+</style>
+<section id="parent" class="hidden"><div class="wrap">
+  <div class="top"><h1>Espace parents</h1><button class="chipb" id="pexit">Retour à « Qui joue ? »</button></div>
+  <div id="pd"></div>
+</div></section>
+
+<style>
+.pbar{display:flex;align-items:center;gap:12px;padding:14px 20px 0;max-width:980px;margin:0 auto}
+.pbar .t{flex:1;font-weight:600;font-size:20px}
+.pill{background:var(--lav);border-radius:14px;padding:4px 12px;font-size:16px;color:var(--mute);white-space:nowrap}
+.steps{display:flex;gap:6px;margin:6px 0 22px}
+.steps i{flex:1;height:8px;border-radius:6px;background:var(--line)}
+.steps i.ok{background:#93d8b8}.steps i.ko{background:#f6bdb3}.steps i.cur{background:var(--focus)}
+.instr{font-size:clamp(22px,3vw,27px);font-weight:500;margin-bottom:18px}
+.sent{font-size:clamp(24px,3.4vw,31px);line-height:2;margin:8px 0 26px}
+.sent:empty{display:none}
+.hl{background:var(--hl);border-radius:10px;padding:0 8px;font-weight:600}
+.paren{color:var(--focus2);font-weight:600}
+.blank{display:inline-block;min-width:110px;border-bottom:4px dashed var(--focus);text-align:center}
+.chip{background:var(--lav);border-radius:14px;padding:4px 14px;margin:4px 3px;font-size:inherit;line-height:1.5;border:3px solid transparent}
+.chip:hover{border-color:#cfc5f7}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.opt{background:var(--lav);border-radius:20px;padding:16px 12px;font-size:clamp(22px,3vw,27px);font-weight:500;border:3px solid transparent;min-height:72px}
+.opt small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.opt:hover{border-color:#cfc5f7}
+.good{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}.good small{color:#fff!important}
+.bad{background:var(--ko)!important;color:#fff!important;border-color:var(--ko)!important;animation:shake .35s}.bad small{color:#fff!important}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:2px solid var(--line)}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:14px;padding:8px 16px;font-size:17px;color:var(--mute)}
+.hint{margin-top:14px;background:var(--butter);border-radius:18px;padding:14px 18px;font-size:19px}
+.fb{margin-top:18px;border-radius:28px;padding:24px;font-size:20px;background:var(--mint)}
+.fb.ko{background:var(--peach)}
+.fbrow{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:start}
+.mini{width:86px;height:86px}
+.mini.sad{animation:sad .8s}
+@keyframes sad{40%{transform:translateY(5px) scaleY(.92)}}
+.fb .tt{font-size:25px;font-weight:600;margin-bottom:6px}
+.fb .big{margin-top:18px}
+.conj{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 14px;background:#ffffffb0;border-radius:16px;padding:12px 16px;margin-top:12px;font-size:19px}
+.conj .me{background:var(--hl);border-radius:8px;padding:0 6px;font-weight:600}
+.conj b{color:var(--focus2)}
+</style>
+<section id="play" class="hidden">
+  <div class="pbar"><button id="back" class="chipb">Accueil</button><div class="t" id="ptitle"></div><span class="pill" id="plv"></span></div>
+  <div class="wrap">
+    <div class="steps" id="steps"></div>
+    <div class="card">
+      <div class="instr" id="instr"></div>
+      <div class="sent" id="sent"></div>
+      <div class="opts" id="opts"></div>
+      <div class="tools"><button id="hintB" class="ghost">Un indice</button><button id="memoB" class="ghost">Revoir la leçon</button><button id="sayB" class="ghost">Écouter</button></div>
+      <div id="hintBox" class="hint hidden"></div>
+    </div>
+    <div id="fb" class="fb hidden"><div class="fbrow"><div class="mini" id="mini"></div><div><div class="tt" id="fbt"></div><div id="fbx"></div></div></div><button id="cont" class="big">Continuer</button></div>
+  </div>
+</section>
+
+<style>
+.endc{text-align:center;margin-top:30px}
+.endc .em{font-size:52px;letter-spacing:8px;color:#e5b11a;line-height:1.2}
+.endc .em .off{color:#e6e2f0}
+.endc h2{font-size:38px;margin:6px 0;font-weight:600}
+.endc p{font-size:21px;color:var(--ink)}
+.endpet{width:160px;height:160px;margin:0 auto;background:var(--lav);border-radius:50%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.ghostbig{background:var(--lav);border-radius:22px;padding:16px;font-size:21px;font-weight:500}
+</style>
+<section id="end" class="hidden"><div class="wrap"><div class="card endc">
+  <div class="endpet" id="epet"></div>
+  <div class="em" id="eem"></div><h2 id="eh"></h2><p id="ep"></p>
+  <div class="row" id="ebtns"></div>
+</div></div></section>
+
+<style>
+.modal{position:fixed;inset:0;background:#2d315059;display:grid;place-items:center;z-index:50;padding:16px}
+.mbox{background:#fff;border-radius:30px;padding:30px;max-width:640px;width:100%;max-height:92vh;overflow:auto;font-size:19px}
+.mbox h2{margin:0 0 10px;font-size:30px;line-height:1.15;font-weight:600}
+.mbox p{color:var(--ink)}
+.mbox input,.mbox textarea{font:inherit;font-size:24px;width:100%;padding:12px;border-radius:16px;border:3px solid var(--line);margin:10px 0;text-align:center}
+.mbox textarea{font-size:14px;text-align:left;height:110px}
+.mbox .big{margin-top:16px}
+.malt{display:block;width:100%;margin-top:10px;background:var(--lav);border-radius:20px;padding:13px;font-size:19px;font-weight:500}
+.mbox{position:relative}
+.mx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:var(--lav);color:var(--mute);font-size:20px;line-height:1}
+.ltitle{font-size:16px;color:var(--mute);background:var(--butter);border-radius:14px;padding:6px 14px;display:inline-block;margin:0 40px 10px}
+.eggwob{animation:ewob 3.2s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes ewob{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-5deg)}82%{transform:rotate(5deg)}88%{transform:rotate(-3deg)}94%{transform:rotate(2deg)}}
+.wlbl{font-size:15px;color:var(--mute);font-weight:400;margin-left:8px;display:inline-block;background:var(--card);border-radius:12px;padding:2px 10px;box-shadow:var(--sh)}
+.wlbl.full{background:var(--mint)}
+.world h3 .wlbl{display:inline-block;vertical-align:middle;margin-left:10px}
+.evoline{font-size:17px;color:var(--ink);background:#ffffffb0;border-radius:14px;padding:8px 12px;margin:0 0 14px}
+.cel{text-align:center}
+.petbox{width:170px;height:170px;margin:0 auto 6px;background:var(--lav);border-radius:50%}
+.evo{width:220px;height:220px;margin:6px auto}
+.glow{animation:evoglow 2.4s ease-in forwards}
+@keyframes evoglow{0%{filter:none}20%{transform:scale(1.06)}35%{transform:scale(.95)}50%{transform:scale(1.1);filter:brightness(1.6) drop-shadow(0 0 12px #ffe680)}65%{transform:scale(.93)}100%{transform:scale(1.12);filter:brightness(0) invert(1) drop-shadow(0 0 26px #ffe680) drop-shadow(0 0 50px #fff)}}
+.pop{animation:pop .7s ease-out}
+@keyframes pop{0%{transform:scale(.3);filter:brightness(0) invert(1) drop-shadow(0 0 26px #ffe680)}70%{transform:scale(1.15)}100%{transform:scale(1);filter:none}}
+.wob{animation:wob 2.6s ease-in-out}
+@keyframes wob{10%,30%,50%{transform:rotate(-8deg)}20%,40%,60%{transform:rotate(8deg)}70%{transform:rotate(-14deg) scale(1.05)}80%{transform:rotate(14deg) scale(1.08)}100%{transform:scale(1.15);filter:brightness(2.5)}}
+.eggs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.eggb{background:var(--lav);border-radius:22px;padding:14px 8px;display:grid;justify-items:center;gap:4px;border:3px solid transparent}
+.eggb:hover{border-color:#cfc5f7}
+.eggsvg{width:84px;height:100px}
+.eggb b{font-size:21px;font-weight:600}.eggb small{font-size:14px;color:var(--mute);line-height:1.25}
+.lesson{text-align:center}.lesson h2{font-size:30px;margin-top:8px}.lesson p{font-size:22px}
+.bx{background:var(--lav);border-radius:20px;padding:16px 20px;margin:14px 0;font-size:24px;line-height:1.7}.bx b{color:var(--focus2)}
+.lnav{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;margin-top:20px}.lnav .big{margin:0}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:#bcaef5}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:18px;z-index:60;font-size:18px;text-align:center;width:max-content;max-width:92vw}
+.cf{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:70;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(600deg)}}
+</style>
+<div id="lesson" class="modal hidden"><div class="mbox lesson"><button class="mx" id="lx" aria-label="Fermer">✕</button><div class="ltitle hidden" id="ltitle"></div><div class="dots" id="ldots"></div><div id="lbody"></div>
+<div class="lnav"><button id="lprev" class="ghost">Retour</button><button id="lsay" class="ghost">Écouter</button><button id="lnext" class="big">Suivant</button></div></div></div>
+<div id="modal" class="modal hidden"><div class="mbox"><button class="mx" id="mx" aria-label="Fermer">✕</button><div id="mbody"></div><button id="mclose" class="big">C’est parti !</button><button id="malt" class="malt hidden"></button></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const vowel=s=>/^[aeiouyhéèêâîôû]/i.test(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
+
+/* ---------- Verbes ---------- */
+const V={};
+const addER=l=>l.forEach(([inf,...c])=>{const s=inf.slice(0,-2);let n=s+'ons';if(s.endsWith('g'))n=s+'eons';if(s.endsWith('c'))n=s.slice(0,-1)+'çons';V[inf]={g:1,f:[s+'e',s+'es',s+'e',n,s+'ez',s+'ent'],c}});
+const addIR=l=>l.forEach(([inf,...c])=>{const s=inf.slice(0,-2);V[inf]={g:2,f:[s+'is',s+'is',s+'it',s+'issons',s+'issez',s+'issent'],c}});
+const add3=l=>l.forEach(([inf,f,...c])=>{V[inf]={g:3,f:f.split(' '),c}});
+addER([['parler','très fort','avec la maîtresse'],['chanter','une chanson','dans la chorale'],['jouer','au football','dans le jardin'],['manger','une pomme','à la cantine'],['avaler','son petit déjeuner','un grand verre d’eau'],['effacer','le tableau'],['regarder','un dessin animé','les étoiles'],['aimer','les crêpes','le chocolat'],['danser','dans le salon'],['arriver','à l’école','en retard'],['écouter','la radio','la maîtresse'],['porter','un gros sac'],['marcher','dans la forêt'],['laver','la voiture'],['dessiner','un dragon'],['nager','dans la piscine'],['ranger','sa chambre','ses jouets'],['préparer','un gâteau'],['commencer','la leçon'],['sauver','le petit chat'],['chercher','ses clés','un trésor'],['parier','sur le cheval favori'],['forcer','le passage']]);
+addIR([['finir','ses devoirs','le puzzle'],['choisir','un livre','une glace'],['grandir','très vite'],['fleurir','au printemps'],['rougir','de timidité'],['bâtir','une cabane'],['applaudir','les artistes'],['remplir','la bouteille'],['obéir','à ses parents'],['réussir','son exercice'],['envahir','le jardin'],['ralentir','devant l’école'],['saisir','la balle'],['nourrir','les poissons'],['adoucir','sa voix'],['aplatir','la pâte']]);
+add3([['être','suis es est sommes êtes sont','très content','dans la cour'],['avoir','ai as a avons avez ont','un vélo rouge','faim'],['aller','vais vas va allons allez vont','à la piscine','au parc','chercher du pain'],['faire','fais fais fait faisons faites font','du vélo','de gros progrès'],['venir','viens viens vient venons venez viennent','à la maison','me chercher'],['voir','vois vois voit voyons voyez voient','la mer','un arc-en-ciel'],['vouloir','veux veux veut voulons voulez veulent','un gâteau','jouer aux cartes'],['pouvoir','peux peux peut pouvons pouvez peuvent','nager vite','jouer dehors'],['prendre','prends prends prend prenons prenez prennent','le bus'],['comprendre','comprends comprends comprend comprenons comprenez comprennent','la consigne'],['dire','dis dis dit disons dites disent','bonjour'],['partir','pars pars part partons partez partent','en vacances'],['dormir','dors dors dort dormons dormez dorment','dans sa chambre'],['courir','cours cours court courons courez courent','très vite'],['mettre','mets mets met mettons mettez mettent','son manteau'],['lire','lis lis lit lisons lisez lisent','une histoire'],['écrire','écris écris écrit écrivons écrivez écrivent','une lettre'],['sortir','sors sors sort sortons sortez sortent','dans la cour'],['devoir','dois dois doit devons devez doivent','ranger sa chambre','faire attention'],['tenir','tiens tiens tient tenons tenez tiennent','la main de sa sœur'],['répondre','réponds réponds répond répondons répondez répondent','à la question'],['attendre','attends attends attend attendons attendez attendent','le bus'],['ouvrir','ouvre ouvres ouvre ouvrons ouvrez ouvrent','la fenêtre']]);
+V['être'].aux=V['avoir'].aux=true;
+const ERR={faire:{4:['faisez'],5:['faisent']},dire:{4:['disez']},venir:{5:['venent']},aller:{5:['allent','vons']},être:{4:['êtez'],5:['sontent']},voir:{0:['voie'],1:['voie'],5:['voyent']},vouloir:{1:['voulai']},prendre:{5:['prendent']},comprendre:{1:['comprend'],5:['comprendent']}};
+const TRICKY=['aller','partir','dormir','courir','sortir','ouvrir','venir','tenir'];
+const PRON=['je','tu','il / elle / on','nous','vous','ils / elles'];
+
+/* ---------- Sujets ---------- */
+const S=[
+ ['je',0],['tu',1],['il',2],['elle',2],['on',2],['nous',3],['vous',4],['ils',5],['elles',5]].map(([t,p])=>({t,p,pro:1}))
+ .concat([
+ ['Marie',2,'f',1],['le chat',2,'m',1],['mon frère',2,'m',1],['la maîtresse',2,'f',1],['le dompteur',2,'m',1],['Antonin',2,'m',1],['ma grand-mère',2,'f',1],['la girafe',2,'f',1],
+ ['les enfants',5,'m',1],['les bébés',5,'m',1],['mes cousines',5,'f',1],['les joueuses',5,'f',1],['les joueurs',5,'m',1],['les ambulances',5,'f',1],
+ ['Laura et son frère',5,'m',2],['Julie, Lucile et Émeline',5,'f',2],['Morgane et Laura',5,'f',2],['Tom et Hugo',5,'m',2],['le chien et la chatte',5,'m',2],['ma sœur et ma mère',5,'f',2],['les filles et les garçons',5,'m',2],
+ ['Léa et moi',3,'',3],['mon père et moi',3,'',3],['toi et ton ami',4,'',3],['ta sœur et toi',4,'',3]
+ ].map(([t,p,g,lv])=>({t,p,g,lv})));
+const PRE=['Chaque matin,','Aujourd’hui,','Dans la cour,','Le mercredi,','Ce soir,','Pendant les vacances,','Tous les jours,'];
+const pronOf=s=>s.p===3?'nous':s.p===4?'vous':s.p===2?(s.g==='f'?'elle':'il'):(s.g==='f'?'elles':'ils');
+const clean=w=>w.replace(/[,.]/g,'');
+const hasInf=c=>c.split(' ').some(w=>V[clean(w)]);
+const sw=(s,form)=>s.t==='je'&&vowel(form)?'j’':s.t+' ';
+
+function buildS(lv,o={}){
+  const okC=c=>o.inf===true?hasInf(c):o.inf===false?!hasInf(c):true;
+  const ks=Object.keys(V).filter(k=>(o.vf?o.vf(k,V[k]):true)&&V[k].c.some(okC));
+  let x;
+  for(let t=0;t<40;t++){
+    const inf=rnd(ks),v=V[inf],pool=o.subj?[o.subj]:S.filter(s=>s.pro?!o.noPro:s.lv<=lv);
+    const s=rnd(pool),form=v.f[s.p];
+    x={inf,v,s,form,comp:rnd(v.c.filter(okC)),pre:o.pre?rnd(PRE):null};
+    if(!(o.noJeVowel&&s.p===0&&vowel(form)))break;
+  }
+  return x;
+}
+function toks(x){
+  const out=[];
+  if(x.pre)out.push({w:x.pre,r:'pre'});
+  out.push({w:x.s.t==='je'&&vowel(x.form)?'j’':x.s.t,r:'subj'},{w:x.form,r:'verb'},{w:x.comp,r:'comp'});
+  out[0].w=cap(out[0].w);return out;
+}
+const sentHTML=(x,mark)=>toks(x).map(t=>{const w=t.r===mark?`<span class="hl">${t.w}</span>`:t.w;return t.w.endsWith('’')?w:w+' '}).join('').trim()+'.';
+function conjTable(inf,p){
+  const v=V[inf];
+  return `<div class="conj">${v.f.map((f,i)=>{let pr=PRON[i];if(i===0&&vowel(f))pr='j’';const sep=pr.endsWith('’')?'':' ';return `<span class="${i===p?'me':''}">${pr}${sep}${endHL(inf,f)}</span>`}).join('')}</div>`;
+}
+function endHL(inf,f){
+  const g=V[inf].g;
+  if(g===1){const m=f.match(/(e|es|ons|ez|ent)$/);if(m)return f.slice(0,-m[1].length)+'<b>'+m[1]+'</b>'}
+  if(g===2){const m=f.match(/(issons|issez|issent|is|it)$/);if(m)return f.slice(0,-m[1].length)+'<b>'+m[1]+'</b>'}
+  return f;
+}
+function groupWhy(inf){
+  const v=V[inf];
+  if(inf==='aller')return '« aller » finit en -er mais c’est un piège : c’est le seul verbe en -er du <b>3e groupe</b>.';
+  if(v.g===1)return `« ${inf} » finit en -er → <b>1er groupe</b>.`;
+  if(v.g===2)return `« ${inf} » finit en -ir et on dit « nous ${v.f[3]} » → <b>2e groupe</b>.`;
+  if(inf.endsWith('ir'))return `« ${inf} » finit en -ir, mais on dit « nous ${v.f[3]} » (pas « -issons ») → <b>3e groupe</b>.`;
+  return `« ${inf} » finit en -${inf.endsWith('re')?'re':'oir'} → <b>3e groupe</b>.`;
+}
+
+/* ---------- Générateurs de questions ---------- */
+const GL=['1er groupe','2e groupe','3e groupe'],GS=['-er','-ir, nous …issons','les autres'];
+const GOPTS=g=>GL.map((l,i)=>({label:`${l}<small>${GS[i]}</small>`,ok:g===i+1}));
+const NOUNS=['maison','chat','table','école','soleil','vélo','pomme','jardin','crayon','livre','voiture','étoile','chien','gâteau'];
+const ADJ=['rouge','grand','petit','joli','rapide','gentil','froid','content','méchant'];
+const ADV=['vite','demain','très','toujours','ici','hier'];
+const PNOUNS=['chats','pommes','maisons','livres','crayons','voitures'];
+function detective(){
+  const inf=rnd(Object.keys(V).filter(k=>!V[k].aux&&k!=='aller')),v=V[inf];
+  const end=inf.endsWith('er')?'-er':inf.endsWith('oir')?'-oir':inf.endsWith('ir')?'-ir':'-re';
+  const stepC=()=>({instr:'Étape 3 : alors, quel <b>groupe</b> ?',sent:`<span class="hl">${inf}</span>`,opts:GOPTS(v.g),okWhy:groupWhy(inf),
+    hint:end==='-er'?'Il finit en -er…':end==='-ir'?'Rappelle-toi le test : « -issons » → 2e groupe, sinon 3e groupe.':'-re et -oir : c’est toujours le même groupe…'});
+  const stepB=()=>({instr:'Étape 2 : est-ce que ça se dit ?',sent:`Aujourd’hui, nous <span class="hl">${inf.slice(0,-2)}issons</span> ?`,
+    opts:[{label:'Oui, ça se dit',ok:v.g===2},{label:'Non, ça sonne faux',ok:v.g===3}],
+    okWhy:v.g===2?`Oui ! On dit bien « nous ${v.f[3]} ». Il y a -issons → <b>2e groupe</b>.`:`Non ! On dit « nous ${v.f[3]} ». Pas de -issons → <b>3e groupe</b>.`,
+    hint:'Dis la phrase à voix haute. Exemples : nous finissons ✔ (2e groupe), nous partissons ✘ → on dit nous partons (3e groupe).',then:stepC});
+  return {instr:'Étape 1 : comment <b>finit</b> ce verbe ?',sent:`<span class="hl">${inf}</span>`,
+    opts:['-er','-ir','-re','-oir'].map(e=>({label:e,ok:e===end})),
+    okWhy:`« ${inf} » se termine par <b>${end}</b>.`+(end==='-er'?' Les verbes en -er sont du 1er groupe (sauf aller).':end==='-ir'?' Attention : un verbe en -ir peut être du 2e OU du 3e groupe. On fait le test !':' Les verbes en -re et en -oir sont toujours du 3e groupe.'),
+    hint:'Regarde les 2 ou 3 dernières lettres du verbe.',then:end==='-ir'?stepB:stepC};
+}
+const GEN={
+action(lv){
+  const inf=rnd(Object.keys(V).filter(k=>!V[k].aux&&!k.includes('ç'))),v=V[inf];
+  let good,pool;
+  if(lv===1){good=inf;pool=[...NOUNS.map(w=>[w,'n']),...ADJ.map(w=>[w,'a'])]}
+  else if(lv===2){const p=rnd([2,5]);good=(p===2?'il ':'ils ')+v.f[p];pool=[...NOUNS.map(w=>[(vowel(w)?'l’':rnd(['le ','la ']))+w,'n']),...ADJ.map(w=>['très '+w,'a'])]}
+  else{good=v.f[Math.floor(Math.random()*6)];pool=[...PNOUNS.map(w=>[w,'n']),...ADJ.map(w=>[w,'a']),...ADV.map(w=>[w,'d'])]}
+  const d=shuffle(pool).slice(0,3);
+  return {instr:'Quel mot est un <b>verbe</b> (une action) ?',
+    opts:shuffle([{label:good,ok:true},...d.map(([w,t])=>({label:w,ok:false,why:t==='n'?`« ${w} » est un <b>nom</b> : une chose, un animal ou une personne.`:t==='a'?`« ${w} » dit <b>comment</b> est quelque chose : ce n’est pas une action.`:`« ${w} » n’est pas une action.`}))]),
+    okWhy:`« ${good} » vient du verbe <b>${inf}</b>. On peut dire « je vais ${inf} » : c’est une action !`,
+    hint:lv===1?'Essaie « je vais … » devant le mot : je vais chanter ✔, je vais maison ✘.':'Essaie de dire « je vais … » avec ce mot, ou mets-le entre « ne … pas » : il ne chante pas ✔.'};
+},
+personne(lv){
+  const vf=lv===1?(k,v)=>v.g===1:lv===2?(k,v)=>v.g===2||v.aux:(k,v)=>v.g===3;
+  const inf=rnd(Object.keys(V).filter(k=>vf(k,V[k]))),v=V[inf],p=Math.floor(Math.random()*6),form=v.f[p];
+  const L=['je','tu','il / elle','nous','vous','ils / elles'],oks=L.filter((l,i)=>v.f[i]===form);
+  return {instr:'Quel <b>pronom</b> va avec ce verbe ?',sent:`<span class="blank">…</span> ${form}`,
+    opts:L.map((l,i)=>({label:l,ok:v.f[i]===form})),
+    okWhy:(oks.length>1?`Ici, plusieurs réponses sont justes : ${oks.join(', ')} !<br>`:'')+`Le verbe <b>${inf}</b> au présent :${conjTable(inf,p)}`,
+    hint:'Regarde la fin du verbe : -ons → nous, -ez → vous, -ent → ils / elles. Avec tu, il y a souvent un -s.'};
+},
+accord(lv){
+  const vf=lv===1?(k,v)=>v.g===1:lv===2?(k,v)=>v.g<=2||v.aux:()=>true;
+  const subj=rnd(S.filter(s=>!s.pro&&(s.p===2||s.p===5)&&s.lv<=lv));
+  const x=buildS(lv,{subj,vf,inf:false,pre:lv===3&&Math.random()<.6});
+  const one=x.v.f[2],many=x.v.f[5],pro=pronOf(subj);
+  return {instr:'Un seul ou plusieurs ? Choisis le bon verbe.',
+    sent:cap((x.pre?x.pre+' ':'')+subj.t)+' <span class="blank">…</span> '+x.comp+'.',
+    opts:shuffle([one,many]).map(w=>({label:w,ok:w===x.form})),
+    okWhy:subj.p===2?`« ${subj.t} » = un seul → ${pro} → <b>${one}</b>.`:`« ${subj.t} » = plusieurs → ${pro} → <b>${many}</b> (on écrit -nt, même si on ne l’entend pas !).`,
+    hint:'Remplace le sujet par « il » ou « ils ». Un seul → il. Plusieurs → ils.'};
+},
+verbe(lv){
+  const x=lv===3&&Math.random()<.6?buildS(2,{inf:true,pre:Math.random()<.5}):buildS(lv,{inf:false,pre:lv>=2&&Math.random()<.6});
+  const words=[];
+  toks(x).forEach(t=>t.w.split(' ').forEach(w=>words.push({w,r:t.r==='comp'&&V[clean(w)]?'inf':t.r})));
+  const opts=words.map(t=>({label:t.w,ok:t.r==='verb',why:
+    t.r==='subj'?`« ${t.w} » fait partie du <b>sujet</b> (qui fait l’action).`:
+    t.r==='inf'?`« ${clean(t.w)} » est un verbe à l’<b>infinitif</b> : il n’est pas conjugué, il ne change jamais.`:
+    `« ${clean(t.w)} » n’est pas un verbe.`}));
+  return {instr:'Touche le <b>verbe conjugué</b> dans la phrase.',chip:true,opts,
+    okWhy:`« ${x.form} » est le verbe conjugué. Si on dit « demain », il change ! Son infinitif : <b>${x.inf}</b>.`,
+    hint:'Dis la phrase avec « demain… » ou « hier… ». Le mot qui change, c’est le verbe conjugué. Tu peux aussi l’encadrer avec « ne … pas ».'};
+},
+sujet(lv){
+  const x=buildS(lv,{inf:false,noPro:true,pre:lv>=2&&Math.random()<.75});
+  const T=toks(x),chunks=[];
+  T.forEach(t=>{if(lv===3&&t.r==='comp')t.w.split(' ').forEach(w=>chunks.push({w,r:'comp'}));else chunks.push(t)});
+  const st=T.find(t=>t.r==='subj').w,q=x.v.f[2];
+  return {instr:'Touche le <b>sujet</b> : qui fait l’action ?',chip:true,
+    opts:chunks.map(c=>({label:c.w,ok:c.r==='subj',why:c.r==='verb'?`« ${c.w} » est le <b>verbe</b>, pas le sujet.`:c.r==='pre'?`« ${c.w} » dit <b>quand</b> ou <b>où</b>, ce n’est pas le sujet.`:`« ${c.w} » n’est pas celui qui fait l’action.`})),
+    okWhy:`Qui est-ce qui ${q} ? → <b>${st}</b>. C’est le sujet !`,
+    hint:`Trouve d’abord le verbe (« ${x.form} »), puis demande : « Qui est-ce qui ${q} ? »`};
+},
+pronom(lv){
+  const pool=S.filter(s=>!s.pro&&(lv===1?s.lv===1:lv===2?s.lv<=2:s.lv>=2));
+  const x=buildS(3,{subj:rnd(pool),inf:false}),s=x.s,a=pronOf(s);
+  const why=s.p===3?`« ${s.t} » : il y a « moi » dedans → <b>nous</b>.`:s.p===4?`« ${s.t} » : il y a « toi » dedans → <b>vous</b>.`:
+    s.p===2?`« ${s.t} » = un seul, ${s.g==='f'?'féminin → <b>elle</b>':'masculin → <b>il</b>'}.`:
+    s.g==='f'?`« ${s.t} » = plusieurs, que du féminin → <b>elles</b>.`:`« ${s.t} » = plusieurs, avec au moins un masculin → <b>ils</b>.`;
+  return {instr:'Remplace les mots en jaune par un <b>pronom</b>.',sent:sentHTML(x,'subj'),
+    opts:['il','elle','ils','elles','nous','vous'].map(p=>({label:p,ok:p===a})),
+    okWhy:why+`<br>➜ ${cap(a)} ${x.form} ${x.comp}.`,
+    hint:'Un ou plusieurs ? Garçon (masculin) ou fille (féminin) ? Y a-t-il « moi » ou « toi » dedans ?'};
+},
+infinitif(lv){
+  const vf=lv===1?(k,v)=>v.g===1:lv===2?(k,v)=>v.g<=2:Math.random()<.75?(k,v)=>v.g===3:null;
+  const x=buildS(Math.min(lv,2),{vf,inf:false}),inf=x.inf,form=x.form;
+  const base=form.replace(/(issons|issez|issent|ons|ez|ent|es|is|it|e|s|t|x)$/,'')||form;
+  let d=[form,...shuffle([base+'er',base+'ir',base+'re',base+'oir'])].filter((w,i,a)=>w!==inf&&a.indexOf(w)===i).slice(0,3);
+  while(d.length<3){const o=rnd(Object.keys(V));if(o!==inf&&!d.includes(o))d.push(o)}
+  return {instr:'Quel est l’<b>infinitif</b> du verbe en jaune ?',sent:sentHTML(x,'verb'),
+    opts:shuffle([inf,...d]).map(w=>({label:w,ok:w===inf,why:w===form?`« ${w} » est le verbe <b>conjugué</b>, pas son infinitif.`:V[w]?`« ${w} » est un autre verbe.`:`« ${w} » n’existe pas.`})),
+    okWhy:`Il faut <b>${inf}</b> ✔ — « ${form} » vient du verbe ${inf}.`,
+    hint:'Dis « Il faut… » devant le verbe : il faut manger, il faut finir, il faut prendre…'};
+},
+groupe(lv){
+  if(lv===1)return detective();
+  const pool=Object.keys(V).filter(k=>!V[k].aux);
+  let inf;
+  if(lv===2)inf=Math.random()<.4?rnd(TRICKY):rnd(pool.filter(k=>!TRICKY.includes(k)));
+  if(lv===3){
+    const x=buildS(2,{vf:k=>!V[k].aux,inf:false});
+    return {instr:'Quel est le <b>groupe</b> du verbe en jaune ?',sent:sentHTML(x,'verb'),
+      opts:GOPTS(V[x.inf].g),
+      okWhy:`« ${x.form} » → infinitif <b>${x.inf}</b>. `+groupWhy(x.inf),
+      hint:'D’abord trouve l’infinitif avec « il faut… », puis regarde la fin du verbe.'};
+  }
+  return {instr:'Quel est le <b>groupe</b> de ce verbe ?',sent:`<span class="hl">${inf}</span>`,
+    opts:GOPTS(V[inf].g),
+    okWhy:groupWhy(inf),
+    hint:inf.endsWith('ir')?`Il finit en -ir : essaie « nous …issons ». Est-ce qu’on dit « nous ${inf.slice(0,-2)}issons » ?`:'Regarde comment finit le verbe : -er, -ir, -re ou -oir ?'};
+},
+conjug(lv){
+  const vf=lv===1?(k,v)=>v.g===1:lv===2?(k,v)=>v.g===2||v.aux||(v.g===1&&Math.random()<.3):(k,v)=>v.g===3;
+  const typeB=lv>=2&&Math.random()<.35;
+  let x,s,form,sent,instr;
+  if(typeB){
+    x=buildS(1,{vf,inf:false,noJeVowel:true});
+    const PR=S.filter(z=>z.pro&&z.t!=='on');let a,b;
+    do{a=rnd(PR);b=rnd(PR)}while(a.p===b.p||(b.p===0&&vowel(x.v.f[0])));
+    s=b;form=x.v.f[b.p];
+    instr='Le sujet change. Choisis le bon verbe.';
+    sent=cap(sw(a,x.v.f[a.p])+x.v.f[a.p]+' '+x.comp)+'.<br>➜ '+cap(b.t)+' <span class="blank">…</span> '+x.comp+'.';
+  }else{
+    x=buildS(Math.min(lv,3),{vf,inf:false,noJeVowel:true});s=x.s;form=x.form;
+    instr='Écris le verbe <b>(entre parenthèses)</b> au présent.';
+    sent=cap(s.t)+' <span class="paren">('+x.inf+')</span> '+x.comp+'.';
+  }
+  const inf=x.inf;
+  let d=[...((ERR[inf]||{})[s.p]||[]),inf,...shuffle(x.v.f)];
+  d=d.filter((w,i,a)=>w!==form&&a.indexOf(w)===i).slice(0,3);
+  const end=V[inf].g===1?'1er groupe : -e, -es, -e, -ons, -ez, -ent.':V[inf].g===2?'2e groupe : -is, -is, -it, -issons, -issez, -issent.':'C’est un verbe du 3e groupe : il faut apprendre ses formes par cœur.';
+  return {instr,sent,opts:shuffle([form,...d]).map(w=>({label:w,ok:w===form,why:w===inf?'C’est l’infinitif : il n’est pas conjugué.':''})),
+    okWhy:`${s.p!==['je','tu','il','nous','vous','ils'].indexOf(s.t)&&!s.pro?`« ${s.t} » → ${pronOf(s)}. `:''}Le verbe <b>${inf}</b> au présent :${conjTable(inf,s.p)}`,
+    hint:(s.pro?'':`Remplace d’abord « ${s.t} » par un pronom : ${pronOf(s)}. `)+end};
+}};
+
+
+
+const MODS=[
+ {id:'action',ic:'🏃',nm:'C’est quoi un verbe ?',ds:'Le mot qui dit l’action',col:'#00a36c',base:1},
+ {id:'personne',ic:'🗣️',nm:'Qui parle ?',ds:'je, tu, il, nous, vous, ils',col:'#ff6b3d',base:1},
+ {id:'accord',ic:'⚖️',nm:'Un ou plusieurs ?',ds:'il chante / ils chantent',col:'#0091d5',base:1},
+ {id:'verbe',ic:'🔎',nm:'Chasseur de verbes',ds:'Trouve le verbe conjugué',col:'#2b59ff'},
+ {id:'sujet',ic:'🎯',nm:'Qui fait l’action ?',ds:'Trouve le sujet',col:'#00a3c4'},
+ {id:'pronom',ic:'👥',nm:'Les pronoms',ds:'il, elle, ils, elles, nous, vous',col:'#ff8a00'},
+ {id:'infinitif',ic:'🧩',nm:'L’infinitif',ds:'Le nom du verbe',col:'#17a865'},
+ {id:'groupe',ic:'🏷️',nm:'Les 3 groupes',ds:'1er, 2e ou 3e groupe ?',col:'#e0307a'},
+ {id:'conjug',ic:'✍️',nm:'Conjugue au présent',ds:'La bonne terminaison',col:'#8a4dff'}];
+const LESSONS={
+action:[
+`<h2>Un verbe, c’est une action</h2><p>Le verbe, c’est le mot qui dit <b>ce qu’on fait</b>.</p><div class="bx">courir · manger · dormir · chanter</div>`,
+`<h2>Le test magique</h2><p>Dis <b>« je vais … »</b> devant le mot.</p><div class="bx">je vais <b>chanter</b> ✔ → c’est un verbe<br>je vais <s>maison</s> ✘<br>je vais <s>rouge</s> ✘</div>`,
+`<h2>Les autres mots</h2><div class="bx"><b>Nom</b> = une chose, un animal, une personne<br>la maison, le chat, Marie</div><div class="bx"><b>Adjectif</b> = comment c’est<br>rouge, grand, gentil</div>`,
+`<h2>Le verbe change de forme</h2><div class="bx">je chant<b>e</b><br>nous chant<b>ons</b><br>ils chant<b>ent</b></div><p>C’est toujours le verbe <b>chanter</b>.</p>`],
+personne:[
+`<h2>Les 6 personnes</h2><div class="bx"><b>je</b> = moi<br><b>tu</b> = toi<br><b>il / elle</b> = une autre personne<br><b>nous</b> = moi + d’autres<br><b>vous</b> = toi + d’autres<br><b>ils / elles</b> = plusieurs autres</div>`,
+`<h2>La fin du verbe est un indice</h2><div class="bx">nous → -<b>ons</b><br>vous → -<b>ez</b><br>ils / elles → -<b>ent</b><br>tu → souvent -<b>s</b></div>`,
+`<h2>Exemples</h2><div class="bx">… chant<b>ons</b> → <b>nous</b><br>… fin<b>issez</b> → <b>vous</b><br>… dans<b>ent</b> → <b>ils</b></div>`],
+accord:[
+`<h2>Un seul ou plusieurs ?</h2><p>Le verbe suit le sujet.</p><div class="bx">Le chat <b>dort</b>. (un seul)<br>Les chats <b>dorment</b>. (plusieurs)</div>`,
+`<h2>Le -nt secret</h2><p>Avec plusieurs, on écrit <b>-nt</b>… mais on ne l’entend pas !</p><div class="bx">il chante → ils chante<b>nt</b></div>`,
+`<h2>L’astuce</h2><p>Remplace le sujet par <b>il</b> ou <b>ils</b>.</p><div class="bx">Les enfants → <b>ils</b> → ils jou<b>ent</b></div>`],
+verbe:[
+`<h2>Le verbe conjugué</h2><p>Dans une phrase, il dit ce que fait le sujet.</p><div class="bx">Antonin <b>avale</b> son petit déjeuner.</div>`,
+`<h2>Astuce 1 : change le temps</h2><div class="bx">Aujourd’hui, Antonin <b>avale</b>.<br>Hier, Antonin <b>avalait</b>.<br>Demain, Antonin <b>avalera</b>.</div><p>Le mot qui change, c’est le verbe.</p>`,
+`<h2>Astuce 2 : ne … pas</h2><div class="bx">Antonin <b>n’</b>avale <b>pas</b>.</div><p>Le verbe se met au milieu.</p>`,
+`<h2>Le piège</h2><p>Un verbe à l’infinitif n’est pas conjugué.</p><div class="bx">Il ne <b>faut</b> pas répondre.<br>Verbe conjugué : <b>faut</b></div>`],
+sujet:[
+`<h2>Le sujet</h2><p>Le sujet, c’est <b>qui fait l’action</b>.</p><div class="bx"><b>Marie</b> fête son anniversaire.</div>`,
+`<h2>La question</h2><p>Trouve le verbe, puis demande :<br><b>« Qui est-ce qui … ? »</b></p><div class="bx">Qui est-ce qui fête ? → <b>Marie</b></div>`,
+`<h2>Le piège</h2><p>Le sujet n’est pas toujours au début.</p><div class="bx">Chaque matin, <b>Antonin</b> avale…<br>« Chaque matin » dit <b>quand</b>.</div>`],
+pronom:[
+`<h2>Le pronom</h2><p>Il remplace le sujet pour ne pas le répéter.</p><div class="bx">Marie fête… → <b>Elle</b> fête…</div>`,
+`<h2>Lequel choisir ?</h2><div class="bx">un garçon → <b>il</b><br>une fille → <b>elle</b><br>plusieurs garçons → <b>ils</b><br>plusieurs filles → <b>elles</b></div>`,
+`<h2>Garçons et filles mélangés</h2><p>S’il y a au moins un garçon → <b>ils</b>.</p><div class="bx">Laura et son frère → <b>ils</b><br>Julie, Lucile et Émeline → <b>elles</b></div>`,
+`<h2>Avec moi ou toi</h2><div class="bx">Léa et <b>moi</b> → <b>nous</b><br><b>Toi</b> et ton ami → <b>vous</b></div>`],
+infinitif:[
+`<h2>L’infinitif</h2><p>C’est le <b>nom du verbe</b>, comme dans le dictionnaire. Il ne change jamais.</p><div class="bx">manger · finir · prendre · voir</div>`,
+`<h2>L’astuce « Il faut… »</h2><div class="bx">nous finissons → il faut <b>finir</b><br>tu comprends → il faut <b>comprendre</b><br>ils sont → il faut <b>être</b></div>`,
+`<h2>Comment il finit</h2><div class="bx">-<b>er</b> : chanter<br>-<b>ir</b> : finir<br>-<b>re</b> : prendre<br>-<b>oir</b> : voir</div>`],
+groupe:[
+`<h2>3 familles de verbes</h2><div class="bx"><b>1er groupe</b> : -er → chanter<br><b>2e groupe</b> : -ir avec « nous …issons » → finir<br><b>3e groupe</b> : tous les autres</div>`,
+`<h2>La méthode du détective</h2><div class="bx">1. Je trouve l’infinitif (« il faut… »)<br>2. Je regarde la fin<br>3. Si c’est -ir, je fais le test</div>`,
+`<h2>Le test -ir</h2><div class="bx">nous fin<b>issons</b> ✔ → 2e groupe<br>nous part<s>issons</s> ✘ → on dit nous partons → 3e groupe</div>`,
+`<h2>Les pièges</h2><div class="bx"><b>aller</b> finit en -er mais il est du 3e groupe<br>partir, dormir, courir, venir → 3e groupe</div><p>Être et avoir sont spéciaux : on ne les classe pas.</p>`],
+conjug:[
+`<h2>Conjuguer en 3 étapes</h2><div class="bx">1. Je trouve le sujet<br>2. Je le remplace par un pronom<br>3. J’écris la bonne fin</div>`,
+`<h2>1er groupe : chanter</h2><div class="bx">je chant<b>e</b> · tu chant<b>es</b> · il chant<b>e</b><br>nous chant<b>ons</b> · vous chant<b>ez</b> · ils chant<b>ent</b></div>`,
+`<h2>2e groupe : finir</h2><div class="bx">je fin<b>is</b> · tu fin<b>is</b> · il fin<b>it</b><br>nous fin<b>issons</b> · vous fin<b>issez</b> · ils fin<b>issent</b></div>`,
+`<h2>3e groupe : par cœur</h2><div class="bx"><b>être</b> : suis, es, est, sommes, êtes, sont<br><b>aller</b> : vais, vas, va, allons, allez, vont<br><b>faire</b> : fais, fais, fait, faisons, faites, font</div>`,
+`<h2>Les pièges</h2><div class="bx">tu → presque toujours <b>-s</b> : tu comprend<b>s</b><br>ils → <b>-nt</b> : ils vienne<b>nt</b><br>vous fai<b>tes</b> (pas « faisez »)</div>`]
+};
+
+
+
+
+/* ---------- Contenu CP → CE2 ---------- */
+const CPSON=[['papa','p'],['moto','m'],['lune','l'],['robe','r'],['sac','s'],['vélo','v'],['table','t'],['fusée','f'],['nid','n'],['dé','d'],['bébé','b'],['jupe','j'],['gâteau','g'],['zèbre','z'],['ami','a'],['île','i'],['olive','o'],['usine','u']];
+const CPSON2=[['chat','ch'],['chien','ch'],['cheval','ch'],['ours','ou'],['outil','ou'],['oiseau','oi'],['oie','oi'],['poule','p'],['soupe','s'],['roi','r'],['chocolat','ch'],['loup','l']];
+const SOND={ch:['c','s','h'],ou:['o','u','on'],oi:['o','i','ou']};
+const LET='pmlrsvtfndbjgz'.split('');
+const SYL=[['chat'],['pain'],['lit'],['sac'],['mo','to'],['vé','lo'],['ca','deau'],['la','pin'],['sa','pin'],['ro','bot'],['ca','na','pé'],['é','lé','phant'],['pa','pi','llon'],['cho','co','lat'],['ma','ga','sin'],['ta','bou','ret'],['ca','ra','mel'],['mé','di','ca','ment'],['a','li','ga','tor'],['hé','li','co','ptère']];
+const LIRE=[['moto','mot','mouton'],['lune','lime','lame'],['chat','chut','char'],['papa','pipe','pape'],['robe','rose','rame'],['sapin','lapin','satin'],['bateau','gâteau','râteau'],['poule','boule','foule'],['pomme','gomme','homme'],['tapis','lapin','tasse'],['salade','balade','malade'],['vélo','vole','valise']];
+const NG=[['chat','m'],['lune','f'],['vélo','m'],['maison','f'],['table','f'],['soleil','m'],['pomme','f'],['livre','m'],['fleur','f'],['camion','m'],['fusée','f'],['gâteau','m'],['école','f'],['arbre','m'],['voiture','f'],['crayon','m'],['étoile','f'],['oiseau','m'],['poule','f'],['ballon','m']];
+const ADJF=['vert','noir','gris','lourd','rond','chaud','froid'];
+const PLX=[['gâteau','gâteaux','gâteaus'],['jeu','jeux','jeus'],['cheval','chevaux','chevals'],['journal','journaux','journals'],['bijou','bijoux','bijous'],['oiseau','oiseaux','oiseaus'],['château','châteaux','châteaus'],['nez','nez','nezs'],['souris','souris','souriss'],['cadeau','cadeaux','cadeaus']];
+const PH=['le chat dort','papa lit un livre','la lune brille','mon frère joue au ballon','la maîtresse écrit au tableau','les oiseaux chantent','mon ami mange une pomme','le chien court vite','maman prépare un gâteau','les enfants dansent'];
+Object.assign(GEN,{
+son(lv){
+  if(lv===3){const all=[...CPSON,...CPSON2],[w,s]=rnd(all),d=shuffle(all.filter(x=>x[1]!==s)).filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i).slice(0,3);
+    return {instr:`Quel mot commence par le son <span class="hl">${s}</span> ?`,opts:shuffle([w,...d.map(x=>x[0])]).map(x=>({label:x,ok:x===w})),okWhy:`<b>${s}</b>… <b>${w}</b> commence bien par ce son.`,hint:'Dis chaque mot à voix haute et écoute bien le début.'}}
+  const [w,s]=rnd(lv===1?CPSON:CPSON2),d=(SOND[s]||shuffle(LET.filter(x=>x!==s)).slice(0,3)).slice(0,3);
+  return {instr:`Par quel son commence le mot <span class="hl">${w}</span> ?`,opts:shuffle([s,...d]).map(x=>({label:x,ok:x===s})),
+    okWhy:`<b>${s}</b>${w.slice(s.length)} : le mot <b>${w}</b> commence par « ${s} ».`,hint:'Dis le mot lentement et écoute le tout début.'};
+},
+syllabe(lv){
+  if(lv===1){const w=rnd(SYL),n=w.length;return {instr:`Combien de syllabes dans <span class="hl">${w.join('')}</span> ?`,opts:[1,2,3,4].map(x=>({label:String(x),ok:x===n})),
+    okWhy:`${w.join(' · ')} → <b>${n} syllabe${n>1?'s':''}</b>.`,hint:'Tape dans tes mains à chaque morceau du mot.'}}
+  if(lv===2){const w=rnd(SYL.filter(x=>x.length>1)),f=w[0],d=shuffle(SYL.filter(x=>x.length>1&&x[0]!==f).map(x=>x[0])).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3);
+    return {instr:`Quelle est la première syllabe de <span class="hl">${w.join('')}</span> ?`,opts:shuffle([f,...d]).map(x=>({label:x,ok:x===f})),okWhy:`<b>${f}</b> · ${w.slice(1).join(' · ')}`,hint:'Coupe le mot en morceaux et garde le premier.'}}
+  const n=1+Math.floor(Math.random()*4),w=rnd(SYL.filter(x=>x.length===n)),d=shuffle(SYL.filter(x=>x.length!==n)).slice(0,3);
+  return {instr:`Quel mot a <b>${n} syllabe${n>1?'s':''}</b> ?`,opts:shuffle([w,...d]).map(x=>({label:x.join(''),ok:x===w,why:`${x.join(' · ')} → ${x.length} syllabe${x.length>1?'s':''}.`})),okWhy:`${w.join(' · ')} → <b>${n}</b>.`,hint:'Tape dans tes mains pour chaque mot.'};
+},
+lire(){
+  const g=rnd(LIRE),w=rnd(g);
+  return {instr:'Écoute le mot, puis touche-le.',sent:'<button class="spk" type="button">Écouter le mot</button>',speak:w,say:'Écoute le mot : '+w,
+    opts:shuffle(g).map(x=>({label:x,ok:x===w,why:`Tu as choisi « ${x} » : regarde bien chaque lettre.`})),okWhy:`C’était bien <b>${w}</b>.`,hint:'Réécoute le mot et regarde toutes les lettres, de gauche à droite.'};
+},
+genre(lv){
+  if(lv===1){const [n,g]=rnd(NG.filter(x=>!vowel(x[0]))),a=g==='m'?'le':'la';
+    return {instr:'Le ou la ?',sent:`<span class="blank">…</span> ${n}`,opts:shuffle(['le','la']).map(w=>({label:w,ok:w===a})),okWhy:`On dit <b>${a} ${n}</b>.`,hint:'Dis les deux à voix haute : lequel sonne juste ?'}}
+  if(lv===2){const [n,g]=rnd(NG),a=g==='m'?'un':'une';
+    return {instr:'Un ou une ?',sent:`<span class="blank">…</span> ${n}`,opts:shuffle(['un','une']).map(w=>({label:w,ok:w===a})),okWhy:`On dit <b>${a} ${n}</b>.`,hint:'Dis « un » et « une » devant le mot : lequel sonne juste ?'}}
+  const [n,g]=rnd(NG),adj=rnd(ADJF),f=adj+'e',art=g==='m'?'un':'une',ok=g==='m'?adj:f;
+  return {instr:'Choisis le bon mot.',sent:`${art} ${n} <span class="blank">…</span>`,opts:shuffle([adj,f]).map(w=>({label:w,ok:w===ok})),
+    okWhy:g==='m'?`On dit <b>un</b> ${n} : c’est masculin → <b>${adj}</b>.`:`On dit <b>une</b> ${n} : c’est féminin → on ajoute un <b>e</b> : <b>${f}</b>.`,hint:'Regarde le petit mot devant : un ou une ?'};
+},
+nombre(lv){
+  const base=NG.filter(x=>!x[0].endsWith('eau'));
+  if(lv===1){const [n]=rnd(base);return {instr:'Il y en a plusieurs. Choisis le bon mot.',sent:`un ${n} → des <span class="blank">…</span>`,opts:shuffle([n+'s',n]).map(w=>({label:w,ok:w===n+'s'})),
+    okWhy:`Plusieurs → on ajoute un <b>s</b> : des ${n}<b>s</b>. On ne l’entend pas !`,hint:'Avec « des », il y en a plusieurs.'}}
+  if(lv===2){const [n,g]=rnd(base),pl=Math.random()<.5,a=pl?'des':g==='m'?'un':'une',w=pl?n+'s':n;
+    return {instr:'Choisis le bon petit mot.',sent:`<span class="blank">…</span> ${w}`,opts:shuffle([g==='m'?'un':'une','des']).map(x=>({label:x,ok:x===a})),
+      okWhy:pl?`« ${w} » finit par un <b>s</b> : il y en a plusieurs → <b>des</b>.`:`« ${w} » n’a pas de s : il y en a un seul → <b>${a}</b>.`,hint:'Regarde la fin du mot : y a-t-il un s ?'}}
+  const [n,p,bad]=rnd(PLX);
+  return {instr:'Écris le mot au pluriel.',sent:`un ${n} → des <span class="blank">…</span>`,opts:shuffle([p,bad]).map(w=>({label:w,ok:w===p})),
+    okWhy:p===n?`« ${n} » finit déjà par s ou z : il ne change pas → des <b>${p}</b>.`:`Attention, c’est un pluriel spécial : des <b>${p}</b>.`,hint:'Les mots en -eau, -eu, -al prennent souvent un x ou font -aux.'};
+},
+phrase(lv){
+  const s=rnd(PH),good=cap(s)+'.',w=s.split(' '),noCap=s+'.',noPt=cap(s);
+  const scr=()=>{let x;do{x=shuffle(w)}while(x.join(' ')===s);return cap(x.join(' '))+'.'};
+  const d=(lv===1?[noCap,noPt]:lv===2?[scr(),scr()]:[noCap,noPt,scr()]).filter((x,i,a)=>x!==good&&a.indexOf(x)===i);
+  return {instr:'Quelle phrase est bien écrite ?',opts:shuffle([good,...d]).map(x=>({label:x,ok:x===good,why:x===noCap?'Il manque la <b>majuscule</b> au début.':x===noPt?'Il manque le <b>point</b> à la fin.':'Les mots ne sont pas dans le bon <b>ordre</b>.'})),
+    okWhy:`<b>${good}</b> Une majuscule au début, un point à la fin, et les mots dans le bon ordre.`,hint:'Regarde le début (une majuscule ?), la fin (un point ?) et l’ordre des mots.'};
+},
+etreavoir(lv){
+  const inf=lv===1?'être':lv===2?'avoir':rnd(['être','avoir']),v=V[inf];
+  const comp=inf==='être'?rnd(['à l’école','dans le jardin','en retard','à la maison']):rnd(['un chat','faim','un vélo','soif']);
+  const s=rnd(S.filter(z=>z.pro&&z.t!=='on'&&!(z.t==='je'&&vowel(v.f[0])))),form=v.f[s.p];
+  const d=shuffle(v.f.filter(f=>f!==form)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3);
+  return {instr:`Écris le verbe <b>${inf}</b> au présent.`,sent:`${cap(s.t)} <span class="blank">…</span> ${comp}.`,opts:shuffle([form,...d]).map(w=>({label:w,ok:w===form})),
+    okWhy:`Le verbe <b>${inf}</b> au présent :${conjTable(inf,s.p)}`,hint:`Le sujet est « ${s.t} ». Récite le verbe ${inf} depuis le début.`};
+}});
+MODS.push({id:'son',nm:'Les sons'},{id:'syllabe',nm:'Les syllabes'},{id:'lire',nm:'Lire des mots'},{id:'genre',nm:'Le ou la ?'},{id:'nombre',nm:'Un ou des ?'},{id:'phrase',nm:'La phrase'},{id:'etreavoir',nm:'Être et avoir'});
+Object.assign(LESSONS,{
+son:[`<h2>Les sons</h2><p>Chaque mot commence par un son. Écoute bien le début du mot.</p><div class="bx"><b>m</b>oto · <b>p</b>apa · <b>l</b>une</div>`,
+ `<h2>Deux lettres, un seul son</h2><p>Parfois, deux lettres font un seul son.</p><div class="bx"><b>ch</b>at · <b>ou</b>rs · <b>oi</b>seau</div>`],
+syllabe:[`<h2>Les syllabes</h2><p>Un mot se coupe en petits morceaux qu’on dit d’un coup : les syllabes.</p><div class="bx">mo · to → <b>2</b><br>cho · co · lat → <b>3</b></div>`,
+ `<h2>L’astuce</h2><p>Tape dans tes mains à chaque morceau du mot.</p><div class="bx">la · pin → clap, clap → <b>2</b></div>`],
+lire:[`<h2>Bien lire un mot</h2><p>Regarde toutes les lettres, de gauche à droite.</p><div class="bx"><b>l</b>apin · <b>s</b>apin<br>Une seule lettre change, et c’est un autre mot !</div>`],
+genre:[`<h2>Le ou la ?</h2><div class="bx"><b>le</b> chat · <b>le</b> vélo<br><b>la</b> lune · <b>la</b> pomme</div><p>Dis les deux à voix haute : ton oreille t’aide.</p>`,
+ `<h2>Un ou une ?</h2><div class="bx"><b>un</b> chat · <b>une</b> lune<br>Devant une voyelle : <b>l’</b>école, <b>l’</b>arbre</div>`,
+ `<h2>Les mots qui décrivent</h2><p>Avec « une », on ajoute souvent un <b>e</b>.</p><div class="bx">un chat noir → une poule noir<b>e</b></div>`],
+nombre:[`<h2>Un ou plusieurs ?</h2><p>Quand il y en a plusieurs, on ajoute un <b>s</b>. On ne l’entend pas !</p><div class="bx">un chat → des chat<b>s</b></div>`,
+ `<h2>Les pluriels spéciaux</h2><div class="bx">un gâteau → des gâteau<b>x</b><br>un jeu → des jeu<b>x</b><br>un cheval → des chev<b>aux</b></div>`],
+phrase:[`<h2>La phrase</h2><p>Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b>.</p><div class="bx"><b>L</b>e chat dort<b>.</b></div>`,
+ `<h2>L’ordre des mots</h2><p>Les mots doivent être dans le bon ordre pour que la phrase veuille dire quelque chose.</p><div class="bx">Le chat dort. ✔<br>Dort chat le. ✘</div>`],
+etreavoir:[`<h2>Le verbe être</h2><div class="bx">je <b>suis</b> · tu <b>es</b> · il <b>est</b><br>nous <b>sommes</b> · vous <b>êtes</b> · ils <b>sont</b></div>`,
+ `<h2>Le verbe avoir</h2><div class="bx">j’<b>ai</b> · tu <b>as</b> · il <b>a</b><br>nous <b>avons</b> · vous <b>avez</b> · ils <b>ont</b></div>`]});
+
+/* ---------- Les parcours ---------- */
+const PATHS={
+ cm1:{n:'Parcours CM1',w:[
+  {n:'Les bases',item:'hat',s:[['action',1,'C’est quoi un verbe ?'],['action',2,'Trouver l’action'],['personne',1,'Qui parle ?'],['accord',1,'Un ou plusieurs ?']]},
+  {n:'Le verbe et son sujet',item:'cape',s:[['verbe',1,'Le verbe conjugué'],['sujet',1,'Le sujet'],['pronom',1,'Les pronoms'],['verbe',2,'Verbes cachés']]},
+  {n:'L’infinitif et les groupes',item:'sword',s:[['infinitif',1,'L’infinitif'],['infinitif',2,'L’infinitif (suite)'],['groupe',1,'Le détective des groupes'],['groupe',2,'Les pièges des groupes']]},
+  {n:'Conjuguer au présent',item:'shield',s:[['personne',2,'Les terminaisons'],['conjug',1,'Le présent (1er groupe)'],['conjug',2,'2e groupe, être et avoir'],['accord',2,'Accorder le verbe']]},
+  {n:'Le défi des champions',item:'crown',s:[['sujet',2,'Le sujet caché'],['pronom',3,'Pronoms champions'],['groupe',3,'Groupes dans la phrase'],['conjug',3,'Le 3e groupe']]}]},
+ cp:{n:'Parcours CP → CE2',w:[
+  {n:'Les lettres et les sons',item:'hat',s:[['son',1,'La première lettre'],['son',2,'Les sons ch, ou, oi'],['syllabe',1,'Les syllabes'],['lire',1,'Lire des mots']]},
+  {n:'Les mots',item:'cape',s:[['genre',1,'Le ou la ?'],['nombre',1,'Un ou des ?'],['action',1,'C’est quoi un verbe ?'],['phrase',1,'La phrase']]},
+  {n:'Qui fait quoi ?',item:'sword',s:[['syllabe',3,'Compter les syllabes'],['personne',1,'Qui parle ?'],['pronom',1,'Les pronoms'],['accord',1,'Un ou plusieurs ?']]},
+  {n:'Le verbe (CE1)',item:'shield',s:[['etreavoir',1,'Le verbe être'],['etreavoir',2,'Le verbe avoir'],['verbe',1,'Trouver le verbe'],['conjug',1,'Le présent']]},
+  {n:'Vers le CE2',item:'crown',s:[['genre',3,'Masculin et féminin'],['nombre',3,'Les pluriels spéciaux'],['infinitif',1,'L’infinitif'],['groupe',1,'Les groupes']]}]}};
+const NCACHE={};
+const pathOf=s=>PATHS[s&&s.path]?s.path:'cm1';
+function nodesOf(p){if(NCACHE[p])return NCACHE[p];const a=[];PATHS[p].w.forEach((w,wi)=>{w.s.forEach(([m,lv,n])=>a.push({t:'s',w:wi,m,lv,n}));a.push({t:'e',w:wi,item:w.item,n:'Épreuve d’évolution '+(wi+1)})});return NCACHE[p]=a}
+const ICON={lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7z"/></svg>'};
+
+/* ---------- La créature ---------- */
+const SPEC={braise:{n:'Ignilou',d:'Type Feu : un loup de flammes'},ploc:{n:'Ondrak',d:'Type Eau : un dragon des abysses'},mousse:{n:'Pousseron',d:'Type Plante : un cerf de la forêt'}};
+const RAR=[{n:'Ombre',c:'#e4dcf0',t:'Il devient sombre et toxique… Gagne des étoiles pour le purifier !'},{n:'Normale',c:'#dbeaff',t:'Il a l’air en forme !'},{n:'Épique',c:'#ffe0cc',t:'Il déborde d’énergie !'},{n:'Légendaire',c:'#ffeaa6',t:'Une créature de légende !'}];
+/* ---------- Créatures : style légendaire (profil, anguleux) ---------- */
+const OL='#1f1a2b';
+const PALS={
+ braise:[
+  {b:'#2d2438',b2:'#4a3b57',belly:'#5d4d6b',acc:'#c084ff',acc2:'#6a2bd9',mark:'#c084ff',eye:'#ff3b5c',dark:'#1a1422',x:'#120d18',gold:'#6a2bd9'},
+  {b:'#d9562e',b2:'#f08a52',belly:'#f6d3b0',acc:'#ffc23a',acc2:'#ff5a1f',mark:'#ffc23a',eye:'#ffd23f',dark:'#9c3518',x:'#3b2526',gold:'#f2b705'},
+  {b:'#a8182a',b2:'#dc3a34',belly:'#f0c09c',acc:'#ffe14d',acc2:'#ff7a1f',mark:'#ffe14d',eye:'#fff36b',dark:'#6a0f18',x:'#1f1418',gold:'#f2b705'},
+  {b:'#f1ece2',b2:'#ffffff',belly:'#fff8ec',acc:'#7fd8ff',acc2:'#3fa9ff',mark:'#ffd23f',eye:'#3fa9ff',dark:'#c9bfae',x:'#f2b705',gold:'#f2b705'}],
+ ploc:[
+  {b:'#1c2333',b2:'#2e3a52',belly:'#46526e',acc:'#d39bff',acc2:'#5b2a9e',mark:'#d39bff',eye:'#7dff6b',dark:'#121722',x:'#0c1018',gold:'#5b2a9e'},
+  {b:'#2f7fd1',b2:'#5aa8ec',belly:'#cfe9ff',acc:'#8fe8ff',acc2:'#1f5fa8',mark:'#8fe8ff',eye:'#ffd23f',dark:'#1d4f8a',x:'#e9f6ff',gold:'#f2b705'},
+  {b:'#1b3f9e',b2:'#3a6ee0',belly:'#b9d6ff',acc:'#5df2ff',acc2:'#0d2a6e',mark:'#5df2ff',eye:'#ff4fa8',dark:'#122a66',x:'#e9f6ff',gold:'#f2b705'},
+  {b:'#eef7ff',b2:'#ffffff',belly:'#ffffff',acc:'#7fe3ff',acc2:'#3fa9ff',mark:'#ffd23f',eye:'#2a7bd6',dark:'#c8d8e8',x:'#f2b705',gold:'#f2b705'}],
+ mousse:[
+  {b:'#2a2233',b2:'#3f3450',belly:'#55486a',acc:'#c2ff3d',acc2:'#e04dff',mark:'#c2ff3d',eye:'#ff3b5c',dark:'#191320',x:'#140f1a',gold:'#e04dff'},
+  {b:'#4f8f5a',b2:'#77b57f',belly:'#e9e3c8',acc:'#9be05f',acc2:'#ff8fb3',mark:'#9be05f',eye:'#ffd23f',dark:'#356a40',x:'#7a5636',gold:'#f2b705'},
+  {b:'#1f6b4f',b2:'#2f9a6e',belly:'#d8e9c8',acc:'#b6ff5c',acc2:'#ff4f9a',mark:'#b6ff5c',eye:'#c6ff4d',dark:'#154a36',x:'#5b3b22',gold:'#f2b705'},
+  {b:'#f2f6ec',b2:'#ffffff',belly:'#fffdf4',acc:'#8be8a0',acc2:'#ffd23f',mark:'#ffd23f',eye:'#2a8a4a',dark:'#cfd6c4',x:'#f2b705',gold:'#f2b705'}]};
+const PNAMES={braise:['Œuf de braise','Ignilou','Pyrolynx','Flamhurle','Incendrak','Solarion'],ploc:['Œuf des abysses','Ondrak','Marivore','Tidragon','Abyssaure','Léviathys'],mousse:['Œuf de mousse','Pousseron','Faunyx','Sylvécerf','Ramagor','Gaïacerf']};
+const FORMS=['Ombre','Normale','Épique','Légendaire'];
+let PID=0,BB=null;
+const f1=n=>Math.round(n*10)/10;
+const SW=`stroke="${OL}" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"`;
+const SWt=`stroke="${OL}" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"`;
+function mkB(){const b={x0:1e9,x1:-1e9,y0:1e9};b.add=(x,y)=>{if(x<b.x0)b.x0=x;if(x>b.x1)b.x1=x;if(y<b.y0)b.y0=y};return b}
+const poly=(pts,fill,ex)=>{pts.forEach(p=>BB&&BB.add(p[0],p[1]));return `<path d="M${pts.map(p=>f1(p[0])+' '+f1(p[1])).join('L')}Z" fill="${fill}" ${ex===undefined?SW:ex}/>`};
+const pl=(pts,stroke,w,ex)=>`<path d="M${pts.map(p=>f1(p[0])+' '+f1(p[1])).join('L')}" stroke="${stroke}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${ex||''}/>`;
+const star4=(x,y,s,c)=>`<path d="M${f1(x)} ${f1(y-s)}L${f1(x+s*.28)} ${f1(y-s*.28)}L${f1(x+s)} ${f1(y)}L${f1(x+s*.28)} ${f1(y+s*.28)}L${f1(x)} ${f1(y+s)}L${f1(x-s*.28)} ${f1(y+s*.28)}L${f1(x-s)} ${f1(y)}L${f1(x-s*.28)} ${f1(y-s*.28)}Z" fill="${c}"/>`;
+/* forme lissée : points [x,y] ou [x,y,1] pour un angle vif */
+function cr(pts,closed){const n=pts.length,P=i=>pts[closed?(i+n)%n:Math.max(0,Math.min(n-1,i))];let d=`M${f1(pts[0][0])} ${f1(pts[0][1])}`;
+  const last=closed?n:n-1;
+  for(let i=0;i<last;i++){const p0=P(i-1),p1=P(i),p2=P(i+1),p3=P(i+2),t=.9;
+    const c1=p1[2]?[p1[0],p1[1]]:[p1[0]+(p2[0]-p0[0])/6*t,p1[1]+(p2[1]-p0[1])/6*t],c2=p2[2]?[p2[0],p2[1]]:[p2[0]-(p3[0]-p1[0])/6*t,p2[1]-(p3[1]-p1[1])/6*t];
+    d+=`C${f1(c1[0])} ${f1(c1[1])} ${f1(c2[0])} ${f1(c2[1])} ${f1(p2[0])} ${f1(p2[1])}`}
+  return d+(closed?'Z':'')}
+const shp=(pts,fill,ex)=>{pts.forEach(p=>BB&&BB.add(p[0],p[1]));return `<path d="${cr(pts,true)}" fill="${fill}" ${ex===undefined?SW:ex}/>`};
+const crv=(pts,stroke,w,ex)=>`<path d="${cr(pts,false)}" stroke="${stroke}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${ex||''}/>`;
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const rot=(p,o,a)=>{const c=Math.cos(a),s=Math.sin(a),x=p[0]-o[0],y=p[1]-o[1];return [o[0]+x*c-y*s,o[1]+x*s+y*c]};
+/* flamme pointue (base, angle en degrés : 0 = vers le haut) */
+function flameAt(x,y,h,ang,c1,c2,ex){const a=ang*Math.PI/180,R=p=>rot([x+p[0]*h,y+p[1]*h],[x,y],a);
+  const o=[[-.32,0],[-.38,-.45],[-.12,-.7],[-.05,-1.0],[.12,-.6],[.3,-.75],[.34,-.3],[.3,0]].map(R),i=[[-.16,0],[-.16,-.35],[0,-.55],[.14,-.3],[.14,0]].map(R);
+  return poly(o,c1,ex)+poly(i,c2,'stroke="none"')}
+function eyeSide(ex,ey,s,C,rr,baby){
+  const w=s*(baby?.24:.2),h=s*(baby?.15:.09);
+  let e='';
+  if(rr!==1)e+=`<ellipse cx="${f1(ex)}" cy="${f1(ey)}" rx="${f1(w*1.4)}" ry="${f1(h*2.2)}" fill="${C.eye}" opacity=".55" filter="url(#GL)"/>`;
+  e+=`<path d="M${f1(ex-w)} ${f1(ey+h*.2)}Q${f1(ex-w*.1)} ${f1(ey-h*1.6)} ${f1(ex+w)} ${f1(ey-h*.6)}Q${f1(ex+w*.1)} ${f1(ey+h*1.3)} ${f1(ex-w)} ${f1(ey+h*.2)}Z" fill="${C.eye}" ${SWt}/>`;
+  e+=`<ellipse cx="${f1(ex+w*.15)}" cy="${f1(ey-h*.15)}" rx="${f1(baby?w*.32:w*.16)}" ry="${f1(h*(baby?1:1.05))}" fill="#120d18"/><circle cx="${f1(ex+w*.4)}" cy="${f1(ey-h*.5)}" r="${f1(w*.16)}" fill="#fff"/>`;
+  e+=pl([[ex-w*1.15,ey-h*1.5],[ex+w*1.1,ey-h*(baby?2.6:2.9)]],OL,baby?2.4:3.2,'vector-effect="non-scaling-stroke"');
+  return e;
+}
+/* ---- Quadrupède : loup de feu / cerf de la forêt ---- */
+function feather(b,ang,len,wid,col,ex){const a=ang*Math.PI/180,d=[Math.cos(a),Math.sin(a)],n=[-d[1],d[0]];
+  return shp([[b[0]+n[0]*wid*.5,b[1]+n[1]*wid*.5],[b[0]+d[0]*len*.55+n[0]*wid*.55,b[1]+d[1]*len*.55+n[1]*wid*.55],[b[0]+d[0]*len,b[1]+d[1]*len,1],[b[0]+d[0]*len*.55-n[0]*wid*.45,b[1]+d[1]*len*.55-n[1]*wid*.45],[b[0]-n[0]*wid*.5,b[1]-n[1]*wid*.5]],col,ex)}
+function quad(k,C,type,rr){
+  const S=type==='stag',baby=k===1;
+  const L=[0,58,74,92,106,120][k]*(S?.95:1),H=[0,30,34,40,46,50][k]*(S?.85:1),lg=[0,18,26,34,40,44][k]*(S?1.18:1),hs=[0,32,32,36,40,44][k]*(S?.95:1),nk=[0,6,12,16,20,24][k]*(S?1.35:1);
+  const ty=-lg,T=(fx,fy)=>[fx*L,ty-fy*H],hx=.56*L+nk*.55,hy=ty-H-nk*.95,s=hs;
+  let o='';
+  const fw=.075*L*(S?.72:1)*(baby?1.15:1),hw=.09*L*(S?.75:1)*(baby?1.1:1);
+  const fleg=(cx,col)=>shp([[cx-fw*1.2,ty-.65*H],[cx+fw*1.3,ty-.55*H],[cx+fw*1.0,ty-.05*H],[cx+fw*.7,ty*.5],[cx+fw*.85,-7],[cx+fw*1.85,-2,1],[cx+fw*1.6,0,1],[cx-fw*.9,0,1],[cx-fw*.75,-6],[cx-fw*.65,ty*.5],[cx-fw*.95,ty*.05]],col);
+  const hleg=(cx,col)=>shp([[cx-hw*1.3,ty-.78*H],[cx+hw*1.2,ty-.62*H],[cx+hw*1.0,ty-.1*H],[cx+hw*.25,ty*.55],[cx+hw*.55,-7],[cx+hw*1.5,-2,1],[cx+hw*1.2,0,1],[cx-hw*.85,0,1],[cx-hw*.7,-7],[cx-hw*.85,ty*.48],[cx-hw*1.65,ty*.26,1],[cx-hw*1.6,ty-.2*H]],col);
+  const hoof=(cx,w)=>S?poly([[cx-w*.85,-7],[cx+w*1.0,-7],[cx+w*1.35,0],[cx-w*.85,0]],'#3a2a22'):(k>=3?poly([[cx+w*1.55,-4],[cx+w*2.05,0],[cx+w*1.45,0]],'#fff',SWt):'');
+  /* ailes (loup) */
+  const wing=(far)=>{const WL=[0,0,0,0,74,100][k],b0=T(.12,1.0),b=[b0[0]+(far?-10:0),b0[1]+(far?-6:0)],E=[b[0]-WL*.12,b[1]-WL*.62],R=[b[0]-WL*.42,b[1]-WL*1.0];
+    const c1=far?C.dark:(rr===3?'#ffffff':C.b2),c2=far?C.dark:C.acc2;let r='';
+    [[-190,.55],[-172,.68],[-154,.78],[-136,.82]].forEach(([a,f],j)=>{r+=feather(R,a,WL*f,WL*.17,j%2?c1:c2)});
+    [[-200,.5],[-212,.42],[-224,.34]].forEach(([a,f],j)=>{const bb=lerp(R,b,.25+j*.25);r+=feather(bb,a,WL*f,WL*.15,j%2?c2:c1)});
+    r+=shp([[b[0]+4,b[1]+4],[E[0],E[1]-4],[R[0]-4,R[1]-2,1],[R[0]+6,R[1]+6],[E[0]+8,E[1]+6],[b[0]+10,b[1]-2]],c1);
+    if(k===5&&!far)[-154,-136].forEach(a=>{const r2=a*Math.PI/180,f=a===-154?.78:.82;r+=flameAt(R[0]+Math.cos(r2)*WL*f,R[1]+Math.sin(r2)*WL*f+6,14,-80,C.acc2,C.acc,SWt)});
+    return r};
+  if(!S&&k>=4)o+=wing(true);
+  /* pattes lointaines */
+  o+=fleg(.3*L,C.dark)+hoof(.3*L,fw)+hleg(-.26*L,C.dark)+hoof(-.26*L,hw);
+  /* queue */
+  const tb=T(-.55,.62);
+  if(S)o+=shp([[tb[0]+3,tb[1]-6],[tb[0]-10,tb[1]-14],[tb[0]-18,tb[1]-12,1],[tb[0]-12,tb[1]-2],[tb[0],tb[1]+6]],C.belly);
+  else{const TL=[0,26,36,48,58,68][k],tip=[tb[0]-TL,tb[1]-TL*.72];
+    o+=shp([[tb[0]+4,tb[1]-9],[tb[0]-TL*.38,tb[1]-TL*.48],[tb[0]-TL*.8,tb[1]-TL*.78],[tip[0],tip[1],1],[tb[0]-TL*.72,tb[1]-TL*.45],[tb[0]-TL*.4,tb[1]-TL*.14],[tb[0],tb[1]+8]],'url(#G)');
+    o+=flameAt(tip[0]+4,tip[1]+6,TL*.5+8,-55,C.acc2,C.acc,SW)}
+  /* corps */
+  o+=shp([T(-.56,.72),T(-.3,.92),T(0,.96),T(.28,1.08),T(.5,.88),T(.62,.45),T(.48,.02),T(.2,-.06),T(-.08,.18),T(-.36,.06),T(-.6,.35)],'url(#G)');
+  o+=shp([T(.58,.5),T(.6,.32),T(.47,.06),T(.2,-.02),T(-.05,.22),T(.25,.3),T(.45,.55)],C.belly,'stroke="none"');
+  /* motifs selon la forme */
+  if(rr===2)o+=crv([T(.38,.88),T(.18,.62),T(-.02,.82),T(-.24,.58),T(-.42,.7)],C.mark,3.4,'filter="url(#GL)"')+crv([T(.38,.88),T(.18,.62),T(-.02,.82),T(-.24,.58),T(-.42,.7)],'#fff',1.3);
+  if(rr===3)o+=shp([T(.1,1.05),T(.42,1.0),T(.52,.7,1),T(.3,.62),T(.14,.75)],C.gold)+shp([T(-.48,.78),T(-.2,.95),T(-.14,.68),T(-.38,.55,1)],C.gold);
+  if(rr===0)for(let i=0;i<4;i++){const p=lerp(T(-.45,.86),T(.15,1.04),i/3);o+=flameAt(p[0],p[1]+4,10+k*1.6,-25+i*8,C.acc2,C.acc,'stroke="none" opacity=".85"')}
+  /* pattes proches */
+  o+=hleg(-.36*L,'url(#G)')+hoof(-.36*L,hw)+fleg(.42*L,'url(#G)')+hoof(.42*L,fw);
+  if(rr===2){o+=crv([[.42*L-fw*.3,ty*.8],[.42*L+fw*.6,ty*.55]],C.mark,2.8,'filter="url(#GL)"');if(!S)o+=poly([[.42*L-fw*.9,ty-.15*H],[.42*L-fw*2.2,ty+.02*H],[.42*L-fw*.8,ty+.1*H]],C.x)}
+  /* aile proche / cape de lianes */
+  if(!S&&k>=4)o+=wing(false);
+  if(S&&k>=4){o+=shp([T(.3,1.04),T(0,1.08),T(-.45,.92),T(-.55,.5,1),T(-.36,.62),T(-.2,.42,1),T(-.04,.6),T(.12,.46,1),T(.24,.62)],C.acc);
+    [[-.4,.66],[-.18,.62],[.05,.68]].forEach(([a,b])=>{const p=T(a,b);o+=`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(3+k*.7)}" fill="${C.acc2}" ${SWt}/>`});
+    if(k===5)[[-.3,.98],[.02,1.04],[-.46,.8]].forEach(([a,b])=>{const p=T(a,b);o+=[0,72,144,216,288].map(d=>{const r=d*Math.PI/180;return `<circle cx="${f1(p[0]+Math.cos(r)*5)}" cy="${f1(p[1]+Math.sin(r)*5)}" r="4.2" fill="${C.acc2}" ${SWt}/>`}).join('')+`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="3" fill="#ffd23f"/>`})}
+  /* cou */
+  o+=shp([T(.18,1.04),[hx-.48*s,hy-.18*s],[hx-.2*s,hy+.4*s],T(.6,.6)],'url(#G)');
+  if(!S)o+=shp([[hx-.15*s,hy+.35*s],T(.62,.55),T(.56,.3),[hx-.35*s,hy+.6*s,1]],C.belly,'stroke="none"');
+  /* crinière : flammes (loup) ou feuilles (cerf) */
+  {const n=S?3+k:3+k,A0=[hx-.42*s,hy-.22*s],B0=T(.05,1.05),mh=[0,12,15,21,27,33][k];
+    for(let i=n-1;i>=0;i--){const t=i/(n-1),p=lerp(A0,B0,t),h=mh*(1-t*.45);
+      o+=S?feather([p[0],p[1]+2],-150+t*20,h*1.25,h*.55,i%2?C.acc:C.b2,SW):flameAt(p[0],p[1]+5,h*1.25,-48+t*10,C.acc2,C.acc,SW)}}
+  /* oreille lointaine */
+  if(S)o+=shp([[hx-.28*s,hy-.28*s],[hx-.7*s,hy-.5*s,1],[hx-.32*s,hy-.18*s]],C.dark);
+  else o+=shp([[hx-.32*s,hy-.3*s],[hx-.62*s,hy-(1.02+.06*k)*s,1],[hx-.06*s,hy-.38*s]],C.dark);
+  /* bois du cerf */
+  if(S){const Aa=[0,8,22,34,46,58][k],ant=(bx,by,col,w)=>{const top=[bx-Aa*.45,by-Aa],m1=[bx-Aa*.12,by-Aa*.45],m2=[bx-Aa*.32,by-Aa*.75];
+      let r=crv([[bx,by],m1,m2,top],OL,w+3)+crv([[bx,by],m1,m2,top],col,w);BB.add(top[0]-6,top[1]-8);
+      if(k>=2){const t1=[m1[0]+Aa*.3,m1[1]-Aa*.3],t2=[m2[0]-Aa*.32,m2[1]-Aa*.1],t3=[m2[0]+Aa*.22,m2[1]-Aa*.35];
+        [[m1,[m1[0]+Aa*.18,m1[1]-Aa*.1],t1],[m2,[m2[0]-Aa*.15,m2[1]-Aa*.02],t2]].concat(k>=3?[[m2,[m2[0]+Aa*.12,m2[1]-Aa*.15],t3]]:[]).forEach(q=>{r+=crv(q,OL,w+2)+crv(q,col,w-1)});
+        if(k>=3)[t1,top].forEach(p=>{r+=feather(p,-40,11+k*1.5,6+k*.6,C.acc,SWt)});
+        if(k>=4)[t2,t3,top].forEach(p=>{r+=`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(2.6+k*.5)}" fill="${C.acc2}" ${SWt}/>`})}
+      return r};
+    o+=ant(hx-.22*s,hy-.34*s,rr===3?C.gold:C.dark,4.2)+ant(hx-.04*s,hy-.38*s,rr===3?C.gold:C.x,5)}
+  /* tête */
+  const roar=!S&&k>=3;
+  if(!S)o+=shp([[hx-.25*s,hy+.25*s],[hx-.78*s,hy+.55*s,1],[hx-.48*s,hy+.18*s],[hx-.82*s,hy+.12*s,1],[hx-.42*s,hy-.04*s]],C.b2);
+  if(roar){o+=shp([[hx+.28*s,hy+.18*s],[hx+.9*s,hy+.28*s],[hx+.88*s,hy+.4*s],[hx+.35*s,hy+.36*s]],'#5a1420',SWt);
+    o+=shp([[hx+.25*s,hy+.2*s,1],[hx+.95*s,hy+.36*s],[hx+.92*s,hy+.48*s,1],[hx+.4*s,hy+.5*s],[hx+.15*s,hy+.4*s]],'url(#G)');
+    o+=poly([[hx+.82*s,hy+.36*s],[hx+.85*s,hy+.27*s],[hx+.89*s,hy+.37*s]],'#fff',SWt)}
+  o+=S?shp([[hx-.45*s,hy+.05*s],[hx-.3*s,hy-.3*s],[hx+.1*s,hy-.36*s],[hx+.5*s,hy-.22*s],[hx+1.04*s,hy+.02*s],[hx+1.12*s,hy+.12*s,1],[hx+1.0*s,hy+.22*s],[hx+.55*s,hy+.3*s],[hx+.05*s,hy+.4*s],[hx-.35*s,hy+.32*s]],'url(#G)')
+    :shp(roar?[[hx-.5*s,hy+.05*s],[hx-.35*s,hy-.32*s],[hx+.05*s,hy-.42*s],[hx+.45*s,hy-.3*s],[hx+.95*s,hy-.12*s],[hx+1.08*s,hy-.02*s,1],[hx+1.0*s,hy+.12*s],[hx+.6*s,hy+.17*s],[hx+.28*s,hy+.2*s,1],[hx-.05*s,hy+.4*s],[hx-.45*s,hy+.32*s]]
+      :[[hx-.5*s,hy+.05*s],[hx-.35*s,hy-.32*s],[hx+.05*s,hy-.42*s],[hx+.45*s,hy-.3*s],[hx+.95*s,hy-.12*s],[hx+1.08*s,hy-.02*s,1],[hx+1.02*s,hy+.1*s],[hx+.6*s,hy+.2*s],[hx+.15*s,hy+.4*s],[hx-.2*s,hy+.44*s],[hx-.45*s,hy+.32*s]],'url(#G)');
+  o+=shp(S?[[hx+.45*s,hy+.04*s],[hx+1.08*s,hy+.1*s],[hx+.98*s,hy+.22*s],[hx+.55*s,hy+.28*s]]:[[hx+.38*s,hy+.0*s],[hx+1.02*s,hy-.02*s],[hx+.98*s,hy+.1*s],[hx+.58*s,hy+.18*s],[hx+.3*s,hy+.18*s]],C.belly,'stroke="none"');
+  o+=shp(S?[[hx+1.02*s,hy+.03*s],[hx+1.14*s,hy+.08*s],[hx+1.1*s,hy+.17*s]]:[[hx+.95*s,hy-.1*s],[hx+1.09*s,hy-.03*s],[hx+1.0*s,hy+.06*s]],'#1a1320',SWt);
+  if(!roar&&!S)o+=crv([[hx+.5*s,hy+.18*s],[hx+.75*s,hy+.17*s],[hx+.98*s,hy+.09*s]],OL,1.8,'vector-effect="non-scaling-stroke"');
+  /* oreille proche / cornes */
+  if(S)o+=shp([[hx-.2*s,hy-.3*s],[hx-.66*s,hy-.62*s,1],[hx-.24*s,hy-.18*s]],C.b2);
+  else{o+=shp([[hx-.2*s,hy-.34*s],[hx-.5*s,hy-(1.05+.06*k)*s,1],[hx+.12*s,hy-.4*s]],'url(#G)')+shp([[hx-.18*s,hy-.42*s],[hx-.42*s,hy-(.9+.05*k)*s,1],[hx+.0*s,hy-.44*s]],C.acc2,'stroke="none"');
+    if(k>=3)o+=shp([[hx+.08*s,hy-.4*s],[hx-.35*s,hy-.62*s],[hx-.62*s,hy-(.62+.12*(k-3))*s,1],[hx-.25*s,hy-.5*s],[hx+.25*s,hy-.33*s]],rr===3?C.gold:C.x);
+    if(rr===2&&k>=2)o+=poly([[hx+.3*s,hy-.32*s],[hx+.1*s,hy-.56*s],[hx+.42*s,hy-.27*s]],C.x)}
+  if(rr===3)o+=poly([[hx-.02*s,hy-.4*s],[hx+.38*s,hy-.33*s],[hx+.16*s,hy-.62*s]],C.gold);
+  if(rr===2)o+=crv([[hx-.32*s,hy+.04*s],[hx+.02*s,hy+.16*s],[hx+.3*s,hy+.08*s]],C.mark,2.8,'filter="url(#GL)"');
+  const ex=hx+(S?.42:.38)*s,ey=hy-.12*s;o+=eyeSide(ex,ey,s,C,rr,baby);
+  const TLa=[0,26,36,48,58,68][k];
+  const A={head:{x:hx-.04*s,y:hy-.42*s,s},face:{x:ex,y:ey,s},neck:{x:hx-.3*s,y:hy+.42*s,w:.55*s},back:{x:-.08*L,y:ty-.96*H,len:.55*L},leg:{x:.42*L,y:ty*.5,w:fw*1.6},tail:S?null:{x:tb[0]-TLa*.5,y:tb[1]-TLa*.47},float:{x:hx+.9*s,y:hy-1.45*s}};
+  BB.add(A.float.x+8,A.float.y-8);
+  return {s:o,A};
+}
+/* ---- Dragon serpent des abysses ---- */
+function serp(k,C,rr){
+  const L=[0,62,84,104,120,134][k],W=[0,13,17,21,25,29][k],Am=[0,8,12,16,20,24][k],rise=[0,22,46,70,92,112][k],hs=[0,30,32,36,40,44][k];
+  const N=44,P=[],Wd=[];
+  for(let i=0;i<=N;i++){const t=i/N;P.push([-L*.55+L*t,-W*.75-Am*Math.sin(Math.PI*1.8*t+.4)*(1-t*.3)-rise*Math.pow(t,2.6)]);Wd.push(W*(t<.55?.2+.8*Math.sin(Math.PI*t/1.1):1-(t-.55)*.6))}
+  const nU=i=>{const a=P[Math.max(0,i-1)],b=P[Math.min(N,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);return [dy/l,-dx/l]},tg=i=>{const a=P[Math.max(0,i-1)],b=P[Math.min(N,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);return [dx/l,dy/l]};
+  const top=P.map((p,i)=>{const n=nU(i);return [p[0]+n[0]*Wd[i],p[1]+n[1]*Wd[i]]}),bot=P.map((p,i)=>{const n=nU(i);return [p[0]-n[0]*Wd[i],p[1]-n[1]*Wd[i]]});
+  let o='';
+  /* nageoire-ailes lointaines */
+  const finW=(i0,col,dx,dy)=>{const FW=[0,0,0,0,50,70][k],b=[top[i0][0]+dx,top[i0][1]+dy],rays=[-115,-135,-155,-172].map((a,j)=>{const r=a*Math.PI/180,l=FW*(1-j*.12);return [b[0]+Math.cos(r)*l,b[1]+Math.sin(r)*l]});
+    return poly([b,...rays,[b[0]-FW*.55,b[1]+6]],col,SW+' opacity=".92"')+rays.map(p=>pl([b,p],C.acc2,1.6)).join('')};
+  if(k>=4)o+=finW(Math.round(N*.7),C.dark,-8,-3);
+  /* nageoire de queue */
+  {const F=[0,12,16,20,24,28][k],p=P[0],t=tg(0);o+=poly([[p[0]+t[0]*4,p[1]+t[1]*4],[p[0]-F,p[1]-F*.85],[p[0]-F*.55,p[1]],[p[0]-F,p[1]+F*.6]],C.acc2)}
+  /* nageoires dorsales */
+  const fh=[0,7,10,13,16,19][k];
+  for(let i=Math.round(N*.1);i<=Math.round(N*.86);i+=4){const b=top[i],n=nU(i),t=tg(i);o+=poly([[b[0]-t[0]*5,b[1]-t[1]*5],[b[0]+n[0]*fh-t[0]*fh*.9,b[1]+n[1]*fh-t[1]*fh*.9],[b[0]+t[0]*4,b[1]+t[1]*4]],rr===3?C.gold:C.acc2)}
+  /* corps */
+  o+=poly([...top,...bot.slice().reverse()],'url(#G)');
+  const bin=P.map((p,i)=>{const n=nU(i);return [p[0]-n[0]*Wd[i]*.3,p[1]-n[1]*Wd[i]*.3]});
+  o+=poly([...bin,...bot.slice().reverse()],C.belly,'stroke="none"');
+  for(let i=3;i<N-1;i+=3)o+=pl([bin[i],bot[i]],C.dark,1.1,'opacity=".45"');
+  if(rr===2){const mk=P.map((p,i)=>{const n=nU(i);return [p[0]+n[0]*Wd[i]*.35,p[1]+n[1]*Wd[i]*.35]}).filter((p,i)=>i>3&&i<N-2);o+=pl(mk,C.mark,3,'filter="url(#GL)"')+pl(mk,'#fff',1);for(let i=6;i<N-3;i+=6){const p=P[i];o+=`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="2.4" fill="#fff"/>`}}
+  if(rr===3)for(let i=8;i<N-4;i+=7){const p=top[i],n=nU(i);o+=poly([[p[0]-4,p[1]+2],[p[0]+n[0]*7,p[1]+n[1]*7],[p[0]+4,p[1]+2],[p[0],p[1]+6]],C.gold,SWt)}
+  if(rr===0)for(let i=10;i<N-6;i+=8){const p=top[i];o+=flameAt(p[0],p[1]+2,10+k,-10,C.acc2,C.acc,'stroke="none" opacity=".85"')}
+  /* bras */
+  if(k>=3){const p=bot[Math.round(N*.82)],a=k*2;o+=poly([[p[0]-6,p[1]-3],[p[0]+4,p[1]-4],[p[0]+8+a,p[1]+10+a],[p[0]+2+a,p[1]+13+a],[p[0]-2,p[1]+6]],'url(#G)')+poly([[p[0]+5+a,p[1]+12+a],[p[0]+9+a,p[1]+18+a],[p[0]+2+a,p[1]+14+a]],'#fff',SWt)}
+  if(k>=4)o+=finW(Math.round(N*.72),rr===3?'#ffffff':C.acc,0,0);
+  /* tête */
+  const he=P[N],s=hs,hx=he[0]-.15*s,hy=he[1];
+  const crestN=k>=2?3:1;
+  for(let j=0;j<crestN;j++){const a=(-160-j*16)*Math.PI/180,l=s*(.55+.12*k)*(1-j*.18),b=[hx-.05*s,hy-.3*s+j*4];o+=poly([[b[0],b[1]-4],[b[0]+Math.cos(a)*l,b[1]+Math.sin(a)*l],[b[0]+4,b[1]+5]],rr===3?C.gold:C.acc2)}
+  if(k>=4)o+=poly([[hx+.15*s,hy-.4*s],[hx-.95*s,hy-(1+.12*(k-4))*s],[hx+.35*s,hy-.3*s]],C.x);
+  o+=poly([[hx-.22*s,hy-.38*s],[hx+.32*s,hy-.46*s],[hx+.98*s,hy-.18*s],[hx+1.28*s,hy-.02*s],[hx+1.06*s,hy+.1*s],[hx+.98*s,hy+.27*s],[hx+.3*s,hy+.38*s],[hx-.18*s,hy+.34*s]],'url(#G)');
+  o+=poly([[hx+.25*s,hy+.12*s],[hx+1.0*s,hy+.12*s],[hx+.95*s,hy+.26*s],[hx+.3*s,hy+.36*s]],C.belly,'stroke="none"');
+  o+=pl([[hx+.4*s,hy+.12*s],[hx+1.08*s,hy+.08*s]],OL,1.8,'vector-effect="non-scaling-stroke"');
+  if(k>=2)o+=poly([[hx+.8*s,hy+.1*s],[hx+.86*s,hy+.24*s],[hx+.92*s,hy+.09*s]],'#fff',SWt);
+  if(k>=3){o+=pl([[hx+1.15*s,hy+.02*s],[hx+1.45*s,hy+.25*s],[hx+1.35*s,hy+.55*s],[hx+1.6*s,hy+.8*s]],C.acc,2.4);BB.add(hx+1.65*s,hy)}
+  if(k>=4)o+=poly([[hx+.45*s,hy-.44*s],[hx-.35*s,hy-.9*s],[hx+.62*s,hy-.36*s]],rr===3?C.gold:C.x);
+  if(rr===3)o+=poly([[hx+.1*s,hy-.42*s],[hx+.55*s,hy-.42*s],[hx+.3*s,hy-.7*s]],C.gold);
+  if(rr===2)o+=pl([[hx-.1*s,hy+.05*s],[hx+.25*s,hy-.05*s]],C.mark,2.6,'filter="url(#GL)"');
+  const ex=hx+.48*s,ey=hy-.14*s;o+=eyeSide(ex,ey,s,C,rr,k===1);
+  const ni=Math.round(N*.9),bi=Math.round(N*.55),ai=Math.round(N*.82);
+  const A={head:{x:hx+.15*s,y:hy-.46*s,s},face:{x:ex,y:ey,s},neck:{x:P[ni][0],y:P[ni][1],w:Wd[ni]*1.8},back:{x:top[bi][0],y:top[bi][1],len:W*2.4},leg:k>=3?{x:bot[ai][0]+4+k,y:bot[ai][1]+6+k,w:7}:null,tail:{x:P[2][0],y:P[2][1]},float:{x:hx+1.0*s,y:hy-1.3*s}};
+  BB.add(A.float.x+8,A.float.y-8);
+  return {s:o,A};
+}
+/* ---- Œuf ---- */
+function rigEgg(sp,C,rr,crack){
+  const E='M0 -118C38 -118 48 -52 44 -30C40 -4 22 0 0 0C-22 0 -40 -4 -44 -30C-48 -52 -38 -118 0 -118Z';
+  BB.add(-48,-118);BB.add(48,-118);
+  const pat=sp==='braise'?`<path d="M-50 -40L-36 -58L-26 -44L-12 -66L0 -46L12 -70L24 -46L36 -60L50 -40L50 0L-50 0Z" fill="${C.acc2}" opacity=".9"/><path d="M-50 -30L-34 -44L-24 -34L-10 -52L2 -36L14 -54L26 -36L38 -46L50 -30L50 0L-50 0Z" fill="${C.acc}" opacity=".9"/>`
+    :sp==='ploc'?`<path d="M-50 -36Q-36 -52 -22 -38T6 -38T34 -38T60 -38L60 0L-50 0Z" fill="${C.acc2}" opacity=".85"/><path d="M-30 -78L-14 -90L2 -78L18 -90L34 -78" stroke="${C.acc}" stroke-width="4" fill="none" stroke-linejoin="round" opacity=".9"/>`
+    :`<path d="M-20 -60L-30 -96M-20 -60L-4 -86M-4 -86L4 -102M-4 -86L10 -84M10 -40L22 -70M22 -70L32 -80M22 -70L14 -88" stroke="${C.x}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-30" cy="-96" r="5" fill="${C.acc}"/><circle cx="4" cy="-102" r="5" fill="${C.acc}"/><circle cx="32" cy="-80" r="5" fill="${C.acc}"/>`;
+  const cr=[];
+  if(crack>=.2)cr.push('M-30 -64l10 6l-4 9l12 4l-3 8');
+  if(crack>=.45)cr.push('M22 -86l-8 8l8 6l-10 9l6 7');
+  if(crack>=.7)cr.push('M-6 -106l4 10l-8 6l7 8');
+  let s=`<path d="${E}" fill="url(#G)"/><g clip-path="url(#EC)">${pat}</g><path d="${E}" fill="none" ${SW}/><ellipse cx="-16" cy="-90" rx="7" ry="14" fill="#fff" opacity=".45" transform="rotate(20 -16 -90)"/>`;
+  s+=cr.map(d=>`<path d="${d}" stroke="${OL}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  if(crack>=.9)s+=`<path d="M-12 -62q6 -5 12 0q-6 4 -12 0Z" fill="${C.eye}" stroke="${OL}" stroke-width="1.4"/><path d="M6 -62q6 -5 12 0q-6 4 -12 0Z" fill="${C.eye}" stroke="${OL}" stroke-width="1.4"/>`;
+  const A={head:{x:0,y:-114,s:60},face:{x:14,y:-70,s:40},neck:{x:0,y:-48,w:56},back:{x:0,y:-112,len:60},leg:null,tail:null,float:{x:56,y:-112}};
+  return {s,A,E};
+}
+/* ---- Objets décoratifs ---- */
+const DECO=[['neck',0,'Collier de cuir','📿'],['face',0,'Peintures de guerre','🎨'],['head',0,'Bandeau','🎗️'],['leg',0,'Bracelets','⭕'],['tail',0,'Anneau de queue','💍'],['back',0,'Cape','🧣'],['float',0,'Orbe magique','🔮'],['neck',1,'Médaillon','🏅'],['head',1,'Casque de guerrier','⛑️'],['face',1,'Masque de guerrier','🎭'],['leg',1,'Jambières d’acier','🛡️'],['back',1,'Selle de guerre','🐎'],['tail',1,'Lame de queue','🗡️'],['neck',2,'Collier de rubis','💎'],['head',2,'Diadème','✨'],['face',2,'Visière d’or','🥽'],['leg',2,'Bracelets d’or','🟡'],['back',2,'Armure dorsale','🛡️'],['float',1,'Étoile filante','🌠'],['head',3,'Couronne','👑']];
+function gear(A,it){
+  let o='';
+  if(it.back>=0&&A.back){const {x,y,len}=A.back,t=it.back;
+    if(t===0)o+=poly([[x+len*.45,y-1],[x-len*.55,y+1],[x-len*.7,y+len*.55],[x-len*.25,y+len*.36],[x+len*.1,y+len*.48],[x+len*.25,y+len*.2]],'#c0392b');
+    else if(t===1)o+=poly([[x-len*.32,y-1],[x+len*.32,y-1],[x+len*.3,y+len*.32],[x-len*.3,y+len*.32]],'#6c4cf1')+poly([[x-len*.26,y-2],[x-len*.16,y-11],[x+len*.12,y-9],[x+len*.24,y-2]],'#7a4a2a');
+    else o+=[-1,0,1].map(j=>poly([[x+j*len*.28-len*.18,y],[x+j*len*.28,y-9],[x+j*len*.28+len*.18,y],[x+j*len*.28,y+len*.22]],'#f2b705')).join('')}
+  if(it.neck>=0&&A.neck){const {x,y,w}=A.neck,t=it.neck;
+    if(t===0)o+=poly([[x-w*.5,y-4],[x+w*.5,y-7],[x+w*.5,y+2],[x-w*.5,y+5]],'#7a4a2a')+`<circle cx="${f1(x)}" cy="${f1(y-1)}" r="3" fill="#cfd8e3" ${SWt}/>`;
+    else if(t===1)o+=pl([[x-w*.5,y-3],[x,y+3],[x+w*.5,y-5]],'#f2b705',3)+`<circle cx="${f1(x)}" cy="${f1(y+9)}" r="6.5" fill="#f2b705" ${SW}/>`+star4(x,y+9,3.5,'#fff');
+    else o+=poly([[x-w*.5,y-4],[x+w*.5,y-7],[x+w*.5,y+1],[x-w*.5,y+4]],'#f2b705')+[-.3,0,.3].map(d=>`<circle cx="${f1(x+d*w)}" cy="${f1(y-1.5-d*3)}" r="2.6" fill="#e0304a" ${SWt}/>`).join('')}
+  if(it.face>=0&&A.face){const {x,y,s}=A.face,t=it.face,r=s*.22;
+    if(t===0)o+=pl([[x-r*.9,y+r*.9],[x+r*.4,y+r*.7]],'#e0307a',3)+pl([[x-r*.7,y+r*1.4],[x+r*.5,y+r*1.2]],'#e0307a',3);
+    else if(t===1)o+=`<path fill-rule="evenodd" d="M${f1(x-r*1.6)} ${f1(y-r*.6)}L${f1(x+r*1.5)} ${f1(y-r*1.1)}L${f1(x+r*1.4)} ${f1(y+r*.7)}L${f1(x-r*1.5)} ${f1(y+r*.8)}ZM${f1(x-r*.9)} ${f1(y)}Q${f1(x)} ${f1(y-r*.9)} ${f1(x+r*.95)} ${f1(y-r*.3)}Q${f1(x)} ${f1(y+r*.6)} ${f1(x-r*.9)} ${f1(y)}Z" fill="#2a2235" ${SW}/>`;
+    else o+=poly([[x-r*1.4,y-r*.7],[x+r*1.6,y-r*1.1],[x+r*1.5,y+r*.4],[x-r*1.3,y+r*.6]],'#f2b705',SW+' fill-opacity=".55"')}
+  if(it.leg>=0&&A.leg){const {x,y,w}=A.leg,t=it.leg,c=['#7a4a2a','#b8c2cf','#f2b705'][t];
+    if(t===1)o+=poly([[x-w*.62,y-8],[x+w*.62,y-9],[x+w*.55,y+12],[x-w*.55,y+12]],c);
+    else o+=poly([[x-w*.62,y-6],[x+w*.62,y-7],[x+w*.6,y-1],[x-w*.6,y]],c)+poly([[x-w*.6,y+5],[x+w*.6,y+4],[x+w*.58,y+9],[x-w*.58,y+10]],c)}
+  if(it.tail>=0&&A.tail){const {x,y}=A.tail,t=it.tail;
+    if(t===0)o+=`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="5" ry="8" fill="none" stroke="#f2b705" stroke-width="4"/>`;
+    else o+=poly([[x-4,y-6],[x-20,y-16],[x-6,y+4]],'#cfd8e3')}
+  if(it.head>=0&&A.head){const {x,y,s}=A.head,t=it.head;
+    if(t===0)o+=poly([[x-s*.42,y+s*.12],[x+s*.36,y-s*.02],[x+s*.38,y+s*.1],[x-s*.4,y+s*.24]],'#e0307a')+poly([[x-s*.4,y+s*.14],[x-s*.85,y+s*.02],[x-s*.78,y+s*.26]],'#e0307a');
+    else if(t===1)o+=poly([[x-s*.42,y+s*.18],[x-s*.32,y-s*.14],[x+s*.1,y-s*.24],[x+s*.42,y+s*.02],[x+s*.38,y+s*.2]],'#b8c2cf')+poly([[x-s*.12,y-s*.2],[x-s*.3,y-s*.62],[x+s*.06,y-s*.23]],'#e85d5d');
+    else if(t===2)o+=pl([[x-s*.38,y+s*.14],[x+s*.38,y+s*.02]],'#f2b705',4)+poly([[x+s*.02,y-s*.02],[x+s*.08,y-s*.14],[x+s*.14,y-s*.02],[x+s*.08,y+s*.08]],'#3fa9ff',SWt);
+    else o+=poly([[x-s*.36,y+s*.14],[x-s*.4,y-s*.22],[x-s*.18,y-s*.04],[x,y-s*.34],[x+s*.16,y-s*.06],[x+s*.36,y-s*.26],[x+s*.36,y+s*.04]],'#f2b705')+`<circle cx="${f1(x)}" cy="${f1(y+s*.02)}" r="3" fill="#e0304a"/>`}
+  if(it.float>=0&&A.float){const {x,y}=A.float,t=it.float;
+    o+=t===0?`<g class="spark"><circle cx="${f1(x)}" cy="${f1(y)}" r="9" fill="#b89bff" ${SW}/><circle cx="${f1(x-3)}" cy="${f1(y-3)}" r="3" fill="#fff" opacity=".85"/></g>`
+      :`<g class="spark">${pl([[x-26,y+10],[x-4,y+1]],'#ffe680',4,'opacity=".7"')}${star4(x,y,10,'#ffd23f')}</g>`}
+  return o;
+}
+function pet(o){
+  const sp=PALS[o.sp]?o.sp:'braise',k=Math.max(0,Math.min(5,o.stage|0)),rr=o.rar==null?1:o.rar,C=PALS[sp][rr],it=o.it||{},id='p'+(PID++);
+  if(k>=1)return `<img class="petsvg sprite" src="sprites/${sp}-${k}-${['o','n','e','l'][rr]}.webp" alt="" draggable="false">`;
+  BB=mkB();
+  const R=k===0?rigEgg(sp,C,rr,o.crack||0):sp==='ploc'?serp(k,C,rr):quad(k,C,sp==='mousse'?'stag':'wolf',rr);
+  const G='';
+  const x0=BB.x0,x1=BB.x1,y0=Math.min(BB.y0,-20),cx=(x0+x1)/2,cy=y0/2,rad=Math.max(x1-x0,-y0)*.5;
+  let fx='';
+  if(rr===3)fx+=`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(rad*1.05)}" fill="url(#${id}a)"/><circle class="aura" cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(rad*.82)}" fill="none" stroke="#f2b705" stroke-width="3" vector-effect="non-scaling-stroke" opacity=".8"/>${[0,1,2,3,4,5,6,7].map(j=>{const a=j*Math.PI/4;return star4(cx+Math.cos(a)*rad*.82,cy+Math.sin(a)*rad*.82,5,'#f2b705')}).join('')}`;
+  else if(rr===2)fx+=`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(rad*.95)}" fill="url(#${id}e)"/>`;
+  else if(rr===0)fx+=`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(rad*.95)}" fill="url(#${id}o)"/>`;
+  fx+=`<ellipse cx="${f1(cx+ (k?6:0))}" cy="0" rx="${f1(Math.min((x1-x0)*.38,70))}" ry="6" fill="#1f1a2b2e"/>`;
+  let sp2='';
+  if(rr===3)sp2=`<g class="spark">${star4(x0+8,y0*.5,6,'#fff6b0')}${star4(x1-6,y0*.7,5,'#ffe680')}${star4(cx,y0+4,5,'#fff6b0')}</g>`;
+  else if(rr===2)sp2=`<g class="spark"><circle cx="${f1(x0+6)}" cy="${f1(y0*.4)}" r="3" fill="${C.mark}"/><circle cx="${f1(x1-8)}" cy="${f1(y0*.6)}" r="2.6" fill="${C.mark}"/><circle cx="${f1(cx+10)}" cy="${f1(y0+6)}" r="2.2" fill="${C.mark}"/></g>`;
+  else if(rr===0)sp2=`<g class="spark">${[[x0+8,y0*.5,4],[x1-6,y0*.65,3.5],[cx-15,y0+8,3]].map(([x,y,r])=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${C.acc}" opacity=".7"/>`).join('')}</g>`;
+  const smax=[.8,.6,.72,.84,.93,1][k],S=Math.min(smax,186/(x1-x0+16),180/(-y0+10)),tx=100-cx*S;
+  const defs=`<defs><linearGradient id="${id}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${C.b2}"/><stop offset="1" stop-color="${C.b}"/></linearGradient><radialGradient id="${id}a"><stop offset="0" stop-color="#fff3a6" stop-opacity=".9"/><stop offset=".65" stop-color="#ffe680" stop-opacity=".3"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient><radialGradient id="${id}e"><stop offset="0" stop-color="${C.mark}" stop-opacity=".35"/><stop offset="1" stop-color="${C.mark}" stop-opacity="0"/></radialGradient><radialGradient id="${id}o"><stop offset="0" stop-color="${C.acc2}" stop-opacity=".45"/><stop offset="1" stop-color="${C.acc2}" stop-opacity="0"/></radialGradient><filter id="${id}g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>${k===0?`<clipPath id="${id}c"><path d="${R.E}"/></clipPath>`:''}</defs>`;
+  const body=R.s.replace(/url\(#G\)/g,`url(#${id})`).replace(/url\(#GL\)/g,`url(#${id}g)`).replace(/url\(#EC\)/g,`url(#${id}c)`);
+  return `<svg viewBox="0 0 200 200" class="petsvg${k===0?' eggwob':''}" aria-hidden="true">${defs}<g transform="translate(${f1(tx)} 193) scale(${f1(S*100)/100})">${fx}${body}${G.replace(/url\(#GL\)/g,`url(#${id}g)`)}${sp2}</g></svg>`;
+}
+function egg(sp){return pet({sp,stage:0,rar:1,it:{}}).replace('class="petsvg eggwob"','class="eggsvg"')}
+
+/* ---------- Joueurs et sauvegarde ---------- */
+const KEY='queteVerbes_v3';
+const def=()=>({kid:'',path:'cm1',sp:null,pet:'',best:{},bp:{},days:[],gifts:{},seen:{},acc:{},log:[],sound:true,autoRead:false,u:0});
+let P={profiles:{},cur:null},st=null,NODES=[],SYNC='Sauvegarde : sur cet appareil uniquement.';
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.profiles)P=r}catch(e){}
+try{if(!Object.keys(P.profiles).length){const o=JSON.parse(localStorage.getItem('queteVerbes_v2'));if(o&&o.sp){P.profiles['p'+Date.now().toString(36)]=Object.assign(def(),o,{kid:'Jack',u:Date.now()})}}}catch(e){}
+for(const id in P.profiles)P.profiles[id]=Object.assign(def(),P.profiles[id]);
+if(!P.seed2){
+  for(const id in P.profiles){const s=P.profiles[id];if(s.kid==='Joueur 1'){s.kid='Jack';s.u=Date.now()}}
+  const has=n=>Object.values(P.profiles).some(s=>(s.kid||'').toLowerCase()===n);
+  if(!has('jack'))P.profiles['kid-jack']=Object.assign(def(),{kid:'Jack',path:'cm1'});
+  if(!has('sam'))P.profiles['kid-sam']=Object.assign(def(),{kid:'Sam',path:'cp',autoRead:true});
+  P.seed2=1;
+}
+function dedupe(){['kid-jack','kid-sam'].forEach(id=>{const s=P.profiles[id];if(!s||s.sp||s.u)return;
+  if(Object.entries(P.profiles).some(([k,o])=>k!==id&&(o.kid||'').toLowerCase()===(s.kid||'').toLowerCase()))delete P.profiles[id]})}
+const RJ=1797432700000;
+function resetJack(){for(const id in P.profiles){const s=P.profiles[id];if((s.kid||'').toLowerCase()==='jack'&&(s.r||0)<RJ)P.profiles[id]=Object.assign(def(),{kid:s.kid,path:s.path||'cm1',autoRead:!!s.autoRead,r:RJ,u:1})}}
+resetJack();
+dedupe();
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+saveLocal();
+function useProfile(s){st=s;NODES=nodesOf(pathOf(s))}
+function save(){if(!st||st.test)return;st.u=Date.now();saveLocal();pushRemote(P.cur)}
+const clone=o=>JSON.parse(JSON.stringify(o));
+const canon=o=>Array.isArray(o)?'['+o.map(canon).join(',')+']':o&&typeof o==='object'?'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}':JSON.stringify(o);
+function mergeP(a,b){
+  if((a.r||0)!==(b.r||0))return clone((a.r||0)>(b.r||0)?a:b);
+  const nw=(a.u||0)>=(b.u||0)?a:b,od=nw===a?b:a,n=Object.assign(def(),od,nw);
+  if(pathOf(a)===pathOf(b)){n.best=Object.assign({},od.best);for(const k in nw.best)n.best[k]=Math.max(n.best[k]||0,nw.best[k])}
+  n.days=[...new Set([...(a.days||[]),...(b.days||[])])].sort().slice(-60);
+  n.gifts=Object.assign({},a.gifts,b.gifts);n.seen=Object.assign({},a.seen,b.seen);
+  const L={};[...(a.log||[]),...(b.log||[])].forEach(x=>{if(x&&x.t)L[x.t]=x});n.log=Object.values(L).sort((x,y)=>x.t-y.t).slice(-80);
+  n.u=Math.max(a.u||0,b.u||0);return n;
+}
+let DB=null,UID=null,BASE='';const WQ={};
+const FKEY='queteVerbes_famille';let FAM=null;try{FAM=localStorage.getItem(FKEY)}catch(e){}
+function pushRemote(id){
+  if(!DB||!UID)return;
+  const v=id==='parent'?{parent:true,pin:P.pin||'',u:P.pinU||0}:P.profiles[id];
+  if(!v||(!v.u&&id!=='parent'))return;
+  WQ[id]=(WQ[id]||Promise.resolve()).then(()=>DB.doc(BASE+'/'+id).set(clone(v))).catch(()=>{});
+}
+function setSync(t){SYNC=t;const e=$('#sync');if(e)e.textContent=t}
+function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+const fbReady=()=>!!(window.FB_CONFIG&&window.FB_CONFIG.projectId);
+async function initSync(){
+  try{
+    if(fbReady()){
+      if(!FAM){setSync('Base de données prête : crée ou saisis un code famille pour synchroniser cet appareil.');return}
+      setSync('Connexion à la base de données…');
+      if(!window.firebase||!window.firebase.firestore){await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js')}
+      if(!firebase.apps.length)firebase.initializeApp(window.FB_CONFIG);
+      DB=firebase.firestore();UID=FAM;BASE='families/'+FAM+'/p';
+    }else{
+      if(!window.claude||!window.claude.use)return;
+      const user=await window.claude.use('user'),db=await window.claude.use('db');
+      if(!user||!db)return;
+      const uid=await user.id();if(!uid)return;
+      UID=uid;DB=db;BASE='data/users/'+UID;
+    }
+    const where=fbReady()?'synchronisée avec la base de données familiale (tous les appareils avec le même code famille)':'synchronisée avec ton compte Claude (PC et téléphone)';
+    DB.collection(BASE).onSnapshot(snap=>{
+      const live=!(snap.metadata&&snap.metadata.fromCache),ids=new Set();let ch=false;
+      snap.docs.forEach(d=>{const id=d.id,raw=d.data()||{};ids.add(id);
+        if(id==='parent'){if((raw.u||0)>(P.pinU||0)){P.pin=raw.pin;P.pinU=raw.u;ch=true}else if(live&&(P.pinU||0)>(raw.u||0))pushRemote('parent');return}
+        const r=Object.assign(def(),raw),l=P.profiles[id],m=l?mergeP(l,r):((r.kid||'').toLowerCase()==='jack'&&(r.r||0)<RJ?Object.assign(def(),{kid:r.kid,path:r.path,r:RJ,u:1}):r);
+        if(!l||canon(m)!==canon(l)){P.profiles[id]=m;ch=true}
+        if(live&&canon(m)!==canon(r))pushRemote(id)});
+      if(live){Object.keys(P.profiles).forEach(id=>{if(!ids.has(id))pushRemote(id)});if(P.pin&&!ids.has('parent'))pushRemote('parent')}
+      if(ch){const before=Object.keys(P.profiles).length;dedupe();if(st&&!st.test&&P.profiles[P.cur])useProfile(P.profiles[P.cur]);saveLocal();refresh()}
+      setSync('Sauvegarde : '+where+'.');
+    },()=>setSync('Sauvegarde : sur cet appareil (la synchronisation n’a pas répondu).'));
+  }catch(e){setSync('Sauvegarde : sur cet appareil (la base de données ne répond pas).')}
+}
+function refresh(){
+  if(!$('#home').classList.contains('hidden'))renderHome();
+  else if(!$('#players').classList.contains('hidden'))renderPlayers();
+  else if(!$('#parent').classList.contains('hidden'))renderParent();
+}
+
+const dk=off=>{const d=new Date();d.setDate(d.getDate()-off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=d=>{const p=String(d).split('-');return p.length===3?p[2]+'/'+p[1]:d};
+const NS=(s=st)=>nodesOf(pathOf(s));
+const WS=(s=st)=>PATHS[pathOf(s)].w;
+const stepNum=(i,s=st)=>NS(s).slice(0,i+1).filter(n=>n.t==='s').length;
+function streak(s=st){let i=s.days.includes(dk(0))?0:1,n=0;while(s.days.includes(dk(i))){n++;i++}return n}
+const last7=(s=st)=>[0,1,2,3,4,5,6].filter(i=>s.days.includes(dk(i))).length;
+const bestOf=(i,s=st)=>s.best[i]||0;
+const frontier=(s=st)=>{const ns=NS(s),i=ns.findIndex((n,j)=>!bestOf(j,s));return i<0?ns.length:i};
+const worldStars=(w,s=st)=>NS(s).reduce((a,n,i)=>a+(n.w===w?bestOf(i,s):0),0);
+const worldMax=(w,s=st)=>NS(s).filter(n=>n.w===w).length*3;
+const stage=(s=st)=>WS(s).reduce((a,w,wi)=>a+(worldStars(wi,s)===worldMax(wi,s)?1:0),0);
+const nextWorld=(s=st)=>{const i=WS(s).findIndex((w,wi)=>worldStars(wi,s)<worldMax(wi,s));return i<0?null:i};
+const decoEarned=(s=st)=>{const ns=NS(s),out=[];let k=0;ns.forEach((n,i)=>{if(n.t==='s'){if(bestOf(i,s)&&DECO[k])out.push(k);k++}});return out};
+function quality(s=st){const d=NS(s).map((n,i)=>bestOf(i,s)).filter(b=>b>0);const sp=d.length?d.reduce((a,b)=>a+b,0)/d.length/3:.6;return 70*sp+30*Math.min(1,Math.max(1,last7(s))/5)}
+const rarOf=q=>q<45?0:q<70?1:q<88?2:3;
+const items=(s=st)=>{const o={};decoEarned(s).forEach(k=>{const [sl,t]=DECO[k];if(!(o[sl]>=t))o[sl]=t});return o};
+const petOf=s=>{const k=stage(s);return pet({sp:s.sp,stage:k,rar:rarOf(quality(s)),it:items(s),crack:k===0?worldStars(0,s)/worldMax(0,s):0})};
+const petNow=()=>petOf(st);
+const questPct=(s=st)=>Math.round(NS(s).reduce((a,n,i)=>a+bestOf(i,s),0)/(3*NS(s).length)*100);
+const PN=()=>esc(st.pet||'ta créature');
+const MN=m=>(MODS.find(o=>o.id===m)||{}).nm||m;
+
+/* ---------- Son, effets, fenêtres ---------- */
+let AC;
+function beep(ok){
+  if(!st||!st.sound)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;
+    (ok?[523,659,784]:[330,247]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;const t=t0+i*.1;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.3)})}catch(e){}
+}
+function confetti(){
+  if(RM())return;
+  const c=['#ffd6c9','#cfe6ff','#d9f2e4','#e6dcff','#fff0b8','#ffc4d6'];
+  for(let i=0;i<36;i++){const s=document.createElement('span');s.className='cf';s.style.background=rnd(c);
+    s.style.left=Math.random()*100+'vw';s.style.animationDuration=(1.8+Math.random()*1.6)+'s';s.style.animationDelay=Math.random()*.5+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),4200)}
+}
+let tT;
+function toast(t){const e=$('#toast');e.innerHTML=t;e.classList.remove('hidden');clearTimeout(tT);tT=setTimeout(()=>e.classList.add('hidden'),3500)}
+let onClose=null,onAlt=null;
+let onX=null,canX=true;
+function modal(html,btn,cb,alt,opt){opt=opt||{};canX=opt.x!==false;onX=opt.onX||null;$('#mx').style.display=canX?'':'none';
+  $('#mbody').innerHTML=html;$('#mclose').textContent=btn||'C’est parti !';$('#mclose').style.display=btn===false?'none':'';
+  onClose=cb||null;onAlt=alt?alt.fn:null;$('#malt').classList.toggle('hidden',!alt);if(alt)$('#malt').textContent=alt.label;
+  $('#modal').classList.remove('hidden');
+}
+$('#mclose').onclick=()=>{$('#modal').classList.add('hidden');const c=onClose;onClose=null;onX=null;if(c)c()};
+function dismiss(){if(!canX)return;$('#modal').classList.add('hidden');const c=onX;onX=null;onClose=null;onAlt=null;if(c)c()}
+$('#mx').onclick=dismiss;$('#modal').onclick=e=>{if(e.target===$('#modal'))dismiss()};
+$('#malt').onclick=()=>{$('#modal').classList.add('hidden');const c=onAlt;onAlt=null;onClose=null;onX=null;if(c)c()};
+function show(id){['players','home','play','end','parent'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id));try{scrollTo(0,0)}catch(e){}}
+
+/* ---------- Leçons & voix ---------- */
+function say(html){
+  try{const t=String(html).replace(/<[^>]+>/g,' ').replace(/[\p{Extended_Pictographic}✔✘➜◀·…★☆]/gu,' ').replace(/(^|\s)-(\w)/g,'$1$2');
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.88;
+    const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.startsWith('fr'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}
+}
+let LS=null;
+function lesson(id,done,opt){opt=opt||{};LS={id,i:0,done,cancel:opt.cancel||null};$('#ltitle').innerHTML=opt.title||'';$('#ltitle').classList.toggle('hidden',!opt.title);drawLesson();$('#lesson').classList.remove('hidden')}
+function cancelLesson(){if(!LS)return;try{speechSynthesis.cancel()}catch(e){}$('#lesson').classList.add('hidden');const c=LS.cancel;LS=null;if(c)c()}
+$('#lx').onclick=cancelLesson;$('#lesson').onclick=e=>{if(e.target===$('#lesson'))cancelLesson()};
+function drawLesson(){
+  const pg=LESSONS[LS.id],last=LS.i===pg.length-1;
+  $('#lbody').innerHTML=pg[LS.i];
+  $('#ldots').innerHTML=pg.map((_,i)=>`<i class="${i<=LS.i?'on':''}"></i>`).join('');
+  $('#lprev').style.visibility=LS.i?'visible':'hidden';
+  $('#lnext').textContent=last?(LS.done?'Je m’entraîne !':'J’ai compris !'):'Suivant';
+  if(st&&st.autoRead){const tx=pg[LS.i];setTimeout(()=>say(tx),200)}
+}
+$('#lprev').onclick=()=>{if(LS.i>0){LS.i--;drawLesson()}};
+$('#lnext').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}
+  if(LS.i<LESSONS[LS.id].length-1){LS.i++;drawLesson();return}
+  $('#lesson').classList.add('hidden');const d=LS.done;LS=null;if(d)d()};
+$('#lsay').onclick=()=>say($('#lbody').innerHTML);
+
+/* ---------- Accueil « Qui joue ? » ---------- */
+function kidIds(){return Object.keys(P.profiles).sort((a,b)=>(P.profiles[a].kid||'').localeCompare(P.profiles[b].kid||''))}
+const KC=['#e6dcff','#d9f2e4','#dbeaff','#ffe3d6','#fff0b8'];
+const EGG0='<svg viewBox="0 0 120 140" class="petsvg" aria-hidden="true"><ellipse cx="60" cy="128" rx="30" ry="5" fill="#0001"/><path d="M60 22C90 22 98 72 94 92C90 114 76 120 60 120C44 120 30 114 26 92C22 72 30 22 60 22Z" fill="#f1edfb" stroke="#ddd5f5" stroke-width="3"/><text x="60" y="88" text-anchor="middle" font-size="36" font-weight="600" fill="#c9bff0" font-family="Fredoka,sans-serif">?</text></svg>';
+function renderPlayers(){
+  const hr=new Date().getHours();
+  $('#hello2').textContent=hr<12?'Bonjour !':hr<18?'Bon après-midi !':'Bonsoir !';
+  $('#plist').innerHTML=kidIds().map((id,k)=>{const s=P.profiles[id],q=questPct(s),c=KC[k%KC.length];
+    return `<button class="pcard" data-p="${id}"><div class="band" style="background:${c}"></div><div class="pp">${s.sp?petOf(s):EGG0}</div><b>${esc(s.kid||'Joueur')}</b><span class="tag" style="background:${c}">${PATHS[pathOf(s)].n.replace('Parcours ','')}</span>`
+      +(s.sp?`<div class="mini2"><div class="mb"><i style="width:${q}%"></i></div><small>${esc(s.pet||'')} · ${q} % de la quête</small></div><span class="go2">Jouer</span>`:`<small style="margin-top:6px">Un œuf t’attend !</small><span class="go2">Commencer</span>`)+`</button>`}).join('');
+  document.querySelectorAll('.pcard[data-p]').forEach(b=>b.onclick=()=>openKid(b.dataset.p));
+  $('#parB').innerHTML=ICON.lock+' Espace parents';
+}
+function openKid(id){P.cur=id;useProfile(P.profiles[id]);saveLocal();if(!st.sp){chooseEgg();return}renderHome();show('home')}
+function toPlayers(){if(st&&st.test)st=null;renderPlayers();show('players')}
+
+/* ---------- Accueil de l’enfant ---------- */
+function coach(){
+  const nw=nextWorld();
+  if(st.test)return 'Mode test : toutes les étapes sont ouvertes et rien n’est enregistré. Les résultats des enfants ne changent pas.';
+  if(st.sp&&rarOf(quality())===0&&NODES.some((n,i)=>bestOf(i)))return `Oh non, ${PN()} est en forme Ombre ! Rejoue les étapes où tu as peu d’étoiles pour le purifier.`;
+  if(!st.days.includes(dk(0)))return `${PN()} t’attendait ! Joue un peu aujourd’hui : il adore quand tu viens tous les jours.`;
+  if(nw!==null){const idx=NODES.map((n,i)=>i).filter(i=>NODES[i].w===nw&&bestOf(i)>0&&bestOf(i)<3);
+    if(idx.length){const i=idx[0];return `Pour faire évoluer ${PN()}, il faut toutes les étoiles du Monde ${nw+1}. Rejoue « ${NODES[i].n} » (${'★'.repeat(bestOf(i))}) pour avoir ★★★ !`}}
+  if(frontier()<NODES.length)return `Continue la quête : chaque étape réussie te fait gagner un nouvel objet !`;
+  return `Bravo, tu as fini la quête ! Viens souvent pour que ${PN()} reste légendaire.`;
+}
+function renderHome(){
+  if(!st||!st.sp)return;
+  const q=quality(),rr=rarOf(q),R=RAR[rr],f=frontier(),s=streak(),pct=questPct();
+  $('#tban').classList.toggle('hidden',!st.test);
+  $('#who').textContent=st.test?'Quitter le test':`${st.kid||'Joueur'} · changer`;
+  $('#snd').textContent=st.sound?'Son : oui':'Son : non';
+  $('#pet').innerHTML=petNow();
+  $('#pname').textContent=st.pet||'…';
+  $('#psp').textContent=`${PNAMES[st.sp][stage()]} · ${PATHS[pathOf(st)].n}`;
+  $('#rar').innerHTML=`<span class="rb" style="background:${R.c}">Forme ${R.n}</span>${R.t}`;
+  {const nw=nextWorld();$('#evoline').innerHTML=nw===null?'Toutes les évolutions sont débloquées !':`Prochaine évolution : Monde ${nw+1} à 100 % (${worldStars(nw)}/${worldMax(nw)} ★)`;}
+  $('#qfill').style.width=Math.round(q)+'%';
+  $('#gfill').style.width=pct+'%';$('#gpct').textContent=pct+' %';
+  $('#streak').textContent=s&&!st.test?`${s} jour${s>1?'s':''} de suite`:'';
+  $('#go').innerHTML=f<NODES.length?(NODES[f].t==='e'?`${NODES[f].n}<small>Fais évoluer ${PN()} !</small>`:`Étape ${stepNum(f)} : ${NODES[f].n}<small>Continuer la quête</small>`):'Quête terminée !<small>Rejoue les étapes pour viser ★★★</small>';
+  $('#tip').innerHTML=coach();
+  $('#map').innerHTML=WS().map((w,wi)=>{const idx=NODES.map((n,i)=>i).filter(i=>NODES[i].w===wi);
+    return `<div class="world ${idx[0]>f&&!st.test?'lk':''}"><h3><span>Monde ${wi+1}</span>${w.n}<span class="wlbl ${worldStars(wi)===worldMax(wi)?'full':''}">${worldStars(wi)}/${worldMax(wi)} ★${worldStars(wi)===worldMax(wi)?' · évolution obtenue':' · 100 % = évolution'}</span></h3><div class="path">${idx.map(i=>{const n=NODES[i],b=bestOf(i),open=st.test||i<=f;
+      return `<button class="node ${n.t==='e'?'boss':''} ${b?'done':''} ${i===f?'cur':''} ${open?'':'lock'}" data-n="${i}"><span class="ni">${open?(n.t==='e'?ICON.star:stepNum(i)):ICON.lock}</span><span class="nn">${n.t==='e'?'Évolution':n.n}</span><span class="ns">${'★'.repeat(b)}${'☆'.repeat(3-b)}</span></button>`}).join('')}</div></div>`}).join('');
+  document.querySelectorAll('.node').forEach(b=>b.onclick=()=>startNode(+b.dataset.n));
+  const it=items();
+  const got=decoEarned();
+  $('#inv').innerHTML=DECO.map((d,k)=>got.includes(k)?`<div class="slot"><span>${d[3]}</span><small>${d[2]}</small></div>`:`<div class="slot off"><span>${d[3]}</span><small>Étape ${k+1}</small></div>`).join('');
+  const seen=MODS.filter(o=>st.seen[o.id]);
+  $('#lessons').innerHTML=seen.length?seen.map(o=>`<button class="lb" data-l="${o.id}">${o.nm}</button>`).join(''):'<span style="font-size:17px;color:var(--mute)">Les leçons apparaîtront ici au fil de la quête.</span>';
+  document.querySelectorAll('.lb').forEach(b=>b.onclick=()=>lesson(b.dataset.l));
+}
+
+/* ---------- Partie ---------- */
+let G=null;
+function startNode(i){
+  if(!st.test&&i>frontier()){toast('Termine d’abord l’étape d’avant !');return}
+  const n=NODES[i];
+  const go=()=>{G={node:i,n:10,i:0,good:0,ans:0,streak:0,res:[],queue:[]};show('play');next()};
+  const home=()=>{renderHome();show('home')};
+  if(n.t==='s'){if(!st.seen[n.m]){st.seen[n.m]=1;save()}lesson(n.m,go,{title:`Étape ${stepNum(i)} : ${esc(n.n)} · lis la leçon, puis 10 questions`,cancel:home});return}
+  modal(`<div class="cel"><div class="petbox">${petNow()}</div><h2>${n.n}</h2><p>Elle mélange tout ce que tu as appris dans ce monde.<br><b>7 bonnes réponses sur 10</b> pour ouvrir le monde suivant.<br>★★★ partout dans le monde = <b>évolution</b> !</p></div>`,'Je suis prêt !',go,null,{onX:home});
+}
+function genQ(){
+  if(G.queue.length)return G.queue.shift();
+  const n=NODES[G.node];let m,lv;
+  if(n.t==='s'){m=n.m;lv=n.lv}
+  else{const pool=NODES.filter(x=>x.t==='s'&&x.w<=n.w),cur=pool.filter(x=>x.w===n.w),x=Math.random()<.5?rnd(cur):rnd(pool);m=x.m;lv=x.lv}
+  G.cur=m;return GEN[m](lv);
+}
+function next(){
+  if(G.i>=G.n&&!G.queue.length)return endRun();
+  G.q=genQ();G.done=false;
+  const n=NODES[G.node];
+  $('#ptitle').textContent=n.n;
+  $('#plv').textContent=(st.test?'Test · ':'')+(n.t==='e'?'Épreuve':'Étape '+stepNum(G.node));
+  $('#steps').innerHTML=Array.from({length:Math.max(G.n,G.i+1)},(_,i)=>`<i class="${G.res[i]===true?'ok':G.res[i]===false?'ko':i===G.i?'cur':''}"></i>`).join('');
+  $('#instr').innerHTML=G.q.instr;
+  $('#hintBox').classList.add('hidden');$('#fb').classList.add('hidden');
+  if(G.q.chip){
+    $('#sent').innerHTML=G.q.opts.map((op,i)=>`<button class="chip" data-i="${i}">${op.label}</button>`).join('')+' .';
+    $('#opts').innerHTML='';
+  }else{
+    $('#sent').innerHTML=G.q.sent||'';
+    $('#opts').innerHTML=G.q.opts.map((op,i)=>`<button class="opt" data-i="${i}">${op.label}</button>`).join('');
+  }
+  document.querySelectorAll('#play [data-i]').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  const sp=$('#sent .spk');if(sp)sp.onclick=()=>say(G.q.speak);
+  if(G.q.speak||st.autoRead)setTimeout(()=>say(G.q.say||(G.q.instr+'. '+($('#sent').innerText||''))),250);
+}
+const YES=['Bravo !','Super !','Génial !','Trop fort !','Excellent !','Bien joué !'];
+const NO=['Presque !','Pas grave, regarde :','On apprend :','Bien essayé !'];
+function answer(i){
+  if(G.done)return;G.done=true;
+  const q=G.q,op=q.opts[i],ok=op.ok;
+  document.querySelectorAll('#play [data-i]').forEach(b=>{const k=+b.dataset.i;if(q.opts[k].ok)b.classList.add('good');else if(k===i)b.classList.add('bad')});
+  G.ans++;if(ok){G.good++;G.streak++}else G.streak=0;
+  if(!st.test){const a=st.acc[G.cur]||(st.acc[G.cur]={g:0,a:0});a.a++;if(ok)a.g++}
+  G.res[G.i]=ok;beep(ok);
+  const corr=q.opts.find(o=>o.ok).label.replace(/<small>.*<\/small>/,'');
+  $('#fb').classList.toggle('ko',!ok);
+  $('#fbt').textContent=ok?rnd(YES)+(G.streak>=3?` ${G.streak} de suite !`:''):rnd(NO);
+  $('#fbx').innerHTML=ok?q.okWhy:`${op.why?op.why+'<br>':''}La bonne réponse : <b>${corr}</b>.<br>${q.okWhy}`;
+  const m=$('#mini');m.innerHTML=petNow();m.classList.remove('hop','sad');void m.offsetWidth;m.classList.add(ok?'hop':'sad');
+  $('#fb').classList.remove('hidden');
+  if(st.autoRead)setTimeout(()=>say($('#fbt').textContent+'. '+$('#fbx').innerHTML),150);
+  try{$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+  try{$('#cont').focus({preventScroll:true})}catch(e){}
+}
+$('#cont').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}if(G.q.then)G.queue.push(G.q.then());G.i++;next()};
+$('#hintB').onclick=()=>{const h=$('#hintBox');h.innerHTML=G.q.hint;h.classList.remove('hidden');if(st.autoRead)say(G.q.hint)};
+$('#memoB').onclick=()=>lesson(G.cur);
+$('#sayB').onclick=()=>say(G.q.say||($('#instr').innerHTML+'. '+($('#sent').innerText||'')));
+$('#back').onclick=()=>{renderHome();show('home')};
+
+function endRun(){
+  const i=G.node,n=NODES[i],pct=G.ans?G.good/G.ans:0,stars=pct>=.9?3:pct>=.8?2:pct>=.7?1:0;
+  const prev=bestOf(i),rB=rarOf(quality()),sB=stage(),iB=items();
+  if(!st.test){if(!st.days.includes(dk(0)))st.days.push(dk(0));st.days=st.days.slice(-60);
+    st.log.push({t:Date.now(),d:dk(0),n:i,g:G.good,a:G.ans,s:stars});st.log=st.log.slice(-80)}
+  if(stars>prev)st.best[i]=stars;
+  const dB=decoEarned();
+  save();
+  const rA=rarOf(quality()),sA=stage(),iA=items(),f=frontier(),newD=decoEarned().filter(k=>!dB.includes(k)),w=n.w,ws=worldStars(w),wm=worldMax(w);
+  $('#epet').innerHTML=petNow();
+  $('#eem').innerHTML=stars?'★'.repeat(stars)+`<span class="off">${'★'.repeat(3-stars)}</span>`:'';
+  $('#eh').textContent=stars===3?'Parfait !':stars?'Réussi !':'Pas encore…';
+  let p=`${G.good} bonnes réponses sur ${G.ans}.`;
+  if(!stars)p+=`<br>Il en faut au moins 7 sur 10.<br>${n.t==='s'?'Relis la leçon, puis réessaie':'Réessaie'} : ${PN()} compte sur toi !`;
+  else{
+    if(prev&&stars>prev)p+=`<br>Nouveau record !`;
+    if(!prev&&i+1<NODES.length)p+=`<br>${NODES[i+1].t==='e'?'L’épreuve d’évolution':'L’étape suivante'} est débloquée !`;
+    if(stars<3)p+=`<br>Rejoue plus tard pour avoir ★★★ : ${PN()} deviendra plus légendaire.`;
+  }
+  if(rA>rB)p+=`<br>${PN()} passe en forme <b>${RAR[rA].n}</b> !`;else if(rA<rB&&rA===0)p+=`<br>Oh non, ${PN()} passe en forme <b>Ombre</b>… Gagne des étoiles pour le purifier !`;
+  if(stars)p+=ws===wm?`<br>Monde ${w+1} : toutes les étoiles !`:`<br>Monde ${w+1} : ${ws}/${wm} ★. Il faut 100 % pour faire évoluer ${PN()} !`;
+  if(st.test)p+='<br><small>Mode test : ce résultat n’est pas enregistré.</small>';
+  $('#ep').innerHTML=p;
+  const B=[];
+  if(stars){if(f<NODES.length)B.push(['big','Continuer la quête',()=>startNode(f)]);B.push(['ghostbig','Rejouer',()=>startNode(i)])}
+  else B.push(['big',n.t==='s'?'Relire la leçon et réessayer':'Réessayer',()=>startNode(i)]);
+  B.push(['ghostbig','Accueil',()=>{renderHome();show('home')}]);
+  $('#ebtns').innerHTML=B.map((b,k)=>`<button class="${b[0]}" data-b="${k}">${b[1]}</button>`).join('');
+  document.querySelectorAll('#ebtns button').forEach(b=>b.onclick=()=>B[+b.dataset.b][2]());
+  show('end');
+  if(st.autoRead)setTimeout(()=>say($('#eh').textContent+'. '+p),300);
+  if(stars){confetti();beep(true)}
+  const ev=[];
+  newD.forEach(k=>ev.push(d=>{const D=DECO[k];modal(`<div class="cel"><div style="font-size:96px;line-height:1.2">${D[3]}</div><h2>Nouvel objet !</h2><p>Tu gagnes : <b>${D[3]} ${D[2]}</b></p></div>`,'Trop bien !',d,null,{onX:d});confetti();if(st.autoRead)say('Nouvel objet ! '+D[2])}));
+  if(sA>sB)ev.push(d=>evolve(sB,iA,d));
+  const run=k=>{if(k<ev.length)ev[k](()=>run(k+1))};
+  setTimeout(()=>run(0),stars?700:0);
+}
+function evolve(from,it,done){
+  const rr=rarOf(quality()),old=pet({sp:st.sp,stage:from,rar:rr,it,crack:from===0?1:0}),to=stage();
+  modal(`<div class="cel"><div class="evo glow" id="evo">${old}</div><h2 id="evoT">Oh ? ${from===0?'L’œuf bouge…':PN()+' évolue…'}</h2><p id="evoP">&nbsp;</p></div>`,false,done,null,{x:false});
+  setTimeout(()=>{const e=$('#evo');if(!e)return;e.innerHTML=petNow();e.classList.remove('glow');e.classList.add('pop');
+    $('#evoT').textContent=from===0?'L’œuf a éclos !':'Félicitations !';
+    $('#evoP').innerHTML=from===0?`Voici <b>${PN()}</b>, un jeune ${PNAMES[st.sp][to]} !`:`${PN()} a évolué en <b>${PNAMES[st.sp][to]}</b> !`;
+    $('#mclose').textContent='Trop bien !';$('#mclose').style.display='';canX=true;onX=done;$('#mx').style.display='';confetti();beep(true);
+    if(st.autoRead)say(from===0?`L’œuf a éclos ! Voici ${st.pet} !`:`Félicitations ! ${st.pet} a évolué !`)},RM()?500:2400);
+}
+
+/* ---------- Naissance ---------- */
+function chooseEgg(){
+  modal(`<div class="cel"><h2>Choisis ton œuf${st.kid?', '+esc(st.kid):''} !</h2><p>Trois créatures très différentes.<br>Ton œuf éclora quand tu auras <b>toutes les étoiles</b> du Monde 1.</p></div><div class="eggs">${Object.entries(SPEC).map(([k,s])=>`<button class="eggb" data-s="${k}">${egg(k)}<b>${['Feu','Eau','Plante'][['braise','ploc','mousse'].indexOf(k)]}</b><small>${s.d.split(' : ')[1]}</small></button>`).join('')}</div>`,false,null,null,{onX:toPlayers});
+  document.querySelectorAll('.eggb').forEach(b=>b.onclick=()=>hatch(b.dataset.s));
+  if(st.autoRead)setTimeout(()=>say('Choisis ton œuf ! Feu, eau ou plante ?'),200);
+}
+function setPetName(first){
+  return ()=>{const v=(($('#petIn')||{}).value||'').trim().slice(0,16);st.pet=v||st.pet||'Pikou';save();renderHome();show('home');
+    if(first)toast(`Prends soin de ${PN()} ! Toutes les étoiles du Monde 1 le feront éclore.`)};
+}
+function hatch(sp){
+  st.sp=sp;save();
+  modal(`<div class="cel"><div class="evo">${pet({sp,stage:0,rar:1,it:{}})}</div><h2>Ton œuf ${['de feu','d’eau','de plante'][['braise','ploc','mousse'].indexOf(sp)]} !</h2><p>Comment s’appellera ta créature ?</p><input id="petIn" maxlength="16" autocomplete="off" placeholder="Son nom"></div>`,'C’est son nom !',setPetName(true),null,{x:false});
+  if(st.autoRead)say('Comment s’appellera ta créature ?');
+  try{$('#petIn').focus()}catch(e){}
+}
+
+/* ---------- Espace parents ---------- */
+function parentGate(){
+  if(!P.pin){
+    modal(`<div class="cel"><h2>Espace parents</h2><p>Choisis un code à 4 chiffres pour protéger cet espace.</p><input id="pinIn" inputmode="numeric" maxlength="4" autocomplete="off"></div>`,'Enregistrer le code',()=>{
+      const v=(($('#pinIn')||{}).value||'').replace(/\D/g,'');if(v.length!==4){toast('Le code doit avoir 4 chiffres.');return}
+      P.pin=v;P.pinU=Date.now();saveLocal();pushRemote('parent');openParent()});return}
+  modal(`<div class="cel"><h2>Espace parents</h2><p>Tape le code parent.</p><input id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div>`,'Entrer',()=>{
+    if((($('#pinIn')||{}).value||'')===P.pin)openParent();else toast('Code incorrect.')});
+  try{$('#pinIn').focus()}catch(e){}
+}
+function openParent(){st=null;renderParent();show('parent')}
+function kidCard(id,s){
+  const ns=NS(s),done=ns.filter((n,i)=>bestOf(i,s)).length,stars=ns.reduce((a,n,i)=>a+bestOf(i,s),0),R=RAR[rarOf(quality(s))];
+  const d14=Array.from({length:14},(_,k)=>13-k).map(o=>`<i class="${s.days.includes(dk(o))?'on':''}" title="${fmtD(dk(o))}"></i>`).join('');
+  const played=[...Array(14).keys()].filter(o=>s.days.includes(dk(o))).length;
+  const acc=s.acc||{},tot=Object.values(acc).reduce((x,y)=>({g:x.g+y.g,a:x.a+y.a}),{g:0,a:0});
+  const mods=Object.entries(acc).filter(([m,v])=>v.a>0).sort((x,y)=>x[1].g/x[1].a-y[1].g/y[1].a);
+  const fails={};(s.log||[]).forEach(x=>{if(!x.s)fails[x.n]=(fails[x.n]||0)+1});
+  const weak=[...mods.filter(([m,v])=>v.a>=5&&v.g/v.a<.7).map(([m,v])=>`<b>${MN(m)}</b> : ${Math.round(100*v.g/v.a)} % de bonnes réponses`),
+    ...Object.entries(fails).filter(([k,c])=>c>=2&&bestOf(+k,s)<2&&ns[k]).map(([k,c])=>`<b>${esc(ns[k].n)}</b> : ${c} essais ratés`),
+    ...ns.map((n,i)=>({n,b:bestOf(i,s)})).filter(x=>x.b===1).map(x=>`<b>${esc(x.n.n)}</b> : réussie avec une seule étoile`)];
+  const logs=(s.log||[]).slice(-8).reverse().map(x=>`<tr><td>${fmtD(x.d)}</td><td>${esc(ns[x.n]?ns[x.n].n:'')}</td><td>${x.g}/${x.a}</td><td>${x.s?'★'.repeat(x.s):'raté'}</td></tr>`).join('');
+  return `<div class="card kc">
+  <div class="kh"><div class="kp">${s.sp?petOf(s):''}</div><div><h2>${esc(s.kid||'Joueur')}</h2><div class="mut">${PATHS[pathOf(s)].n} · ${s.sp?esc(s.pet)+' ('+PNAMES[s.sp][stage(s)]+')':'pas encore commencé'}</div><span class="rb" style="background:${R.c}">Forme ${R.n}</span></div></div>
+  <div class="kpis"><div><b>${questPct(s)} %</b><small>de la quête</small></div><div><b>${done}/${ns.length}</b><small>étapes réussies</small></div><div><b>${stars}/${ns.length*3}</b><small>étoiles</small></div><div><b>${tot.a?Math.round(100*tot.g/tot.a)+' %':'–'}</b><small>bonnes réponses</small></div></div>
+  <h3>Régularité <span class="mut">${played} jour${played>1?'s':''} sur les 14 derniers · série en cours : ${streak(s)}</span></h3><div class="d14">${d14}</div>
+  <h3>À retravailler</h3>${weak.length?'<ul class="wk">'+weak.map(x=>`<li>${x}</li>`).join('')+'</ul>':'<p class="mut">Rien de particulier pour l’instant.</p>'}
+  <h3>Réussite par notion</h3>${mods.length?'<div class="acc">'+mods.map(([m,v])=>{const p=Math.round(100*v.g/v.a);return `<div class="ar"><span>${MN(m)}</span><div class="ab"><i style="width:${p}%;background:${p<70?'#f6bdb3':'#93d8b8'}"></i></div><b>${p} %</b><small>${v.a} rép.</small></div>`}).join('')+'</div>':'<p class="mut">Pas encore de réponses.</p>'}
+  <h3>Dernières séances</h3>${logs?`<div class="scroll"><table class="lt"><thead><tr><th>Date</th><th>Étape</th><th>Score</th><th>Résultat</th></tr></thead><tbody>${logs}</tbody></table></div>`:'<p class="mut">Aucune séance pour l’instant.</p>'}
+  <div class="kact"><button class="reset" data-a="prev" data-k="${id}">Voir les évolutions</button><button class="reset" data-a="read" data-k="${id}">Lecture à voix haute : ${s.autoRead?'oui':'non'}</button><button class="reset" data-a="path" data-k="${id}">Passer au ${pathOf(s)==='cm1'?'parcours CP → CE2':'parcours CM1'}</button><button class="reset" data-a="ren" data-k="${id}">Renommer</button><button class="reset" data-a="reset" data-k="${id}">Recommencer à zéro</button></div>
+  </div>`;
+}
+function renderParent(){
+  $('#pd').innerHTML=`<div class="card ptest"><h2>Tester le jeu</h2><p>Tout est débloqué et rien n’est enregistré : les résultats des enfants ne bougent pas.</p><div class="row"><button class="big" data-t="cp">Tester le parcours CP → CE2</button><button class="big" data-t="cm1">Tester le parcours CM1</button></div></div>`
+    +kidIds().map(id=>kidCard(id,P.profiles[id])).join('')
+    +`<div class="pact"><button class="reset" id="addKid">Ajouter un enfant</button><button class="reset" id="expB">Code de sauvegarde</button><button class="reset" id="pinB">Changer le code parent</button>${fbReady()?'<button class="reset" id="famB">Synchronisation des appareils</button>':''}</div><p class="sync" id="sync">${esc(SYNC)}</p>`;
+  document.querySelectorAll('#pd [data-t]').forEach(b=>b.onclick=()=>startTest(b.dataset.t));
+  document.querySelectorAll('#pd [data-a]').forEach(b=>b.onclick=()=>kidAction(b.dataset.a,b.dataset.k,b));
+  $('#addKid').onclick=addKid;$('#expB').onclick=exportCode;
+  $('#pinB').onclick=()=>{P.pin='';saveLocal();parentGate()};
+  if($('#famB'))$('#famB').onclick=famDialog;
+}
+function famDialog(){
+  const setF=c=>{FAM=c;try{localStorage.setItem(FKEY,c)}catch(e){}toast('Cet appareil est relié à la famille.');initSync();renderParent()};
+  if(FAM){modal(`<h2>Synchronisation</h2><p>Cet appareil est relié au code famille :</p><textarea id="famOut" readonly style="font-size:18px;height:60px;text-align:center">${esc(FAM)}</textarea><p>Sur un autre appareil : Espace parents → Synchronisation des appareils → « J’ai déjà un code », puis colle ce code.</p>`,'Fermer',null,{label:'Copier le code',fn:()=>{try{navigator.clipboard.writeText(FAM).then(()=>toast('Code copié !'),()=>toast('Sélectionne le code et copie-le.'))}catch(e){}}});return}
+  modal(`<h2>Synchronisation</h2><p>Pour retrouver la progression sur tous vos appareils (PC, téléphone, tablette), reliez-les avec un même <b>code famille</b>.</p><p><b>Premier appareil</b> : crée le code.<br><b>Autres appareils</b> : colle le code reçu.</p><input id="famIn" placeholder="Colle ici un code existant" autocomplete="off" style="font-size:18px">`,'Créer un nouveau code famille',()=>{
+      const a=new Uint8Array(18);crypto.getRandomValues(a);setF(Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('').replace(/(.{6})(?=.)/g,'$1-'))},
+    {label:'J’ai déjà un code : relier cet appareil',fn:()=>{const v=(($('#famIn')||{}).value||'').trim().toLowerCase();if(v.replace(/-/g,'').length<16){toast('Ce code est trop court.');return}setF(v)}});
+}
+function touch(id){const s=P.profiles[id];s.u=Date.now();saveLocal();pushRemote(id);renderParent()}
+function kidAction(a,id,btn){
+  const s=P.profiles[id];if(!s)return;
+  if(a==='prev'){const sp=s.sp||'braise',row=rr=>`<p class="mut" style="margin:10px 0 0">Forme ${RAR[rr].n}</p><div class="pvrow">${[0,1,2,3,4,5].map(k=>`<div class="pv">${pet({sp,stage:k,rar:rr,it:rr===3?{neck:1,head:k>=4?3:1,hand:k>=3?2:0}:{},crack:k===0?.5:0})}<small>${PNAMES[sp][k]}</small></div>`).join('')}</div>`;
+    modal(`<h2>Les évolutions${s.pet?' de '+esc(s.pet):''}</h2><p>Une évolution quand un monde est à 100 % d’étoiles. La forme dépend des étoiles et de la régularité : Ombre, Normale, Épique ou Légendaire.</p>${row(0)}${row(1)}${row(2)}${row(3)}`,'Fermer');return}
+  if(a==='read'){s.autoRead=!s.autoRead;touch(id);return}
+  if(a==='path'){const o=pathOf(s),n=o==='cm1'?'cp':'cm1';s.bp=s.bp||{};s.bp[o]=s.best;s.best=s.bp[n]||{};s.path=n;touch(id);toast(`${esc(s.kid)} passe au ${PATHS[n].n}.`);return}
+  if(a==='ren'){modal(`<div class="cel"><h2>Prénom</h2><input id="kidIn" maxlength="16" autocomplete="off" value="${esc(s.kid)}"><p>Nom de la créature</p><input id="petIn" maxlength="16" autocomplete="off" value="${esc(s.pet)}"></div>`,'Valider',()=>{
+    const k=(($('#kidIn')||{}).value||'').trim().slice(0,16),pn=(($('#petIn')||{}).value||'').trim().slice(0,16);if(k)s.kid=k;if(pn)s.pet=pn;touch(id)});return}
+  if(a==='reset'){if(btn.dataset.c!=='1'){btn.dataset.c='1';btn.textContent='Clique encore pour confirmer';setTimeout(()=>{btn.dataset.c='';btn.textContent='Recommencer à zéro'},4000);return}
+    P.profiles[id]=Object.assign(def(),{kid:s.kid,path:s.path,autoRead:s.autoRead,r:Date.now(),u:Date.now()});saveLocal();pushRemote(id);renderParent();toast('Progression remise à zéro.')}
+}
+function addKid(){
+  const mk=path=>()=>{const v=(($('#kidIn')||{}).value||'').trim().slice(0,16)||'Joueur';const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    P.profiles[id]=Object.assign(def(),{kid:v,path,autoRead:path==='cp',u:Date.now()});saveLocal();pushRemote(id);renderParent()};
+  modal(`<div class="cel"><h2>Ajouter un enfant</h2><p>Son prénom :</p><input id="kidIn" maxlength="16" autocomplete="off"><p>Choisis son parcours :</p></div>`,'Parcours CM1',mk('cm1'),{label:'Parcours CP → CE2',fn:mk('cp')});
+}
+function exportCode(){
+  let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(P.profiles))))}catch(e){}
+  modal(`<h2>Code de sauvegarde</h2><p>Pour retrouver la progression sur un appareil sans compte Claude : copie ce code, puis colle-le dans « Importer » sur l’autre appareil.</p><textarea id="codeOut" readonly>${esc(code)}</textarea><p><b>Importer</b> un code venant d’un autre appareil :</p><textarea id="codeIn" placeholder="Colle le code ici"></textarea>`,'Importer le code collé',()=>{
+    const raw=(($('#codeIn')||{}).value||'').trim();if(!raw)return;
+    try{const o=JSON.parse(decodeURIComponent(escape(atob(raw))));let n=0;
+      for(const id in o){const r=Object.assign(def(),o[id]);P.profiles[id]=P.profiles[id]?mergeP(P.profiles[id],r):r;pushRemote(id);n++}
+      dedupe();saveLocal();renderParent();toast(`${n} profil${n>1?'s':''} importé${n>1?'s':''}.`)}
+    catch(e){toast('Ce code ne fonctionne pas. Vérifie qu’il est complet.')}
+  },{label:'Copier le code',fn:()=>{try{navigator.clipboard.writeText(code).then(()=>toast('Code copié !'),()=>toast('Sélectionne le code et copie-le.'))}catch(e){toast('Sélectionne le code et copie-le.')}}});
+}
+function startTest(path){
+  useProfile(Object.assign(def(),{kid:'Test',path,sp:path==='cp'?'ploc':'braise',pet:'Testou',test:true,autoRead:path==='cp'}));
+  renderHome();show('home');
+}
+
+/* ---------- Boutons ---------- */
+$('#go').onclick=()=>{const f=frontier();startNode(f<NODES.length?f:0)};
+$('#who').onclick=()=>{if(st&&st.test){openParent();return}toPlayers()};
+$('#tquit').onclick=openParent;
+$('#parB').onclick=parentGate;
+$('#pexit').onclick=toPlayers;
+$('#pet').onclick=()=>{const m=$('#pet');m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop');beep(true)};
+$('#snd').onclick=()=>{st.sound=!st.sound;save();renderHome()};
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;
+  if(!$('#modal').classList.contains('hidden')&&$('#mclose').style.display!=='none'){e.preventDefault();$('#mclose').click();return}
+  if(G&&G.done&&!$('#play').classList.contains('hidden')&&$('#modal').classList.contains('hidden')&&$('#lesson').classList.contains('hidden')){e.preventDefault();$('#cont').click()}});
+
+renderPlayers();show('players');
+initSync();
+}
+</script>
+<script>
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.(ai|com)$/.test(location.hostname))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
+</script>
+</body>
+</html>
