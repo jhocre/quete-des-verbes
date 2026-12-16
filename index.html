@@ -11,8 +11,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Quête des verbes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=8">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -1331,7 +1331,7 @@ function kidCard(id,s){
 function renderParent(){
   $('#pd').innerHTML=`<div class="card ptest"><h2>Tester le jeu</h2><p>Tout est débloqué et rien n’est enregistré : les résultats des enfants ne bougent pas.</p><div class="row"><button class="big" data-t="cp">Tester le parcours CP → CE2</button><button class="big" data-t="cm1">Tester le parcours CM1</button></div></div>`
     +kidIds().map(id=>kidCard(id,P.profiles[id])).join('')
-    +`<div class="pact"><button class="reset" id="addKid">Ajouter un enfant</button><button class="reset" id="expB">Code de sauvegarde</button><button class="reset" id="pinB">Changer le code parent</button>${fbReady()?'<button class="reset" id="famB">Synchronisation des appareils</button>':''}</div><p class="sync" id="sync">${esc(SYNC)}</p>`;
+    +`<div class="pact"><button class="reset" id="addKid">Ajouter un enfant</button><button class="reset" id="expB">Code de sauvegarde</button><button class="reset" id="pinB">Changer le code parent</button>${fbReady()?'<button class="reset" id="famB">Synchronisation des appareils</button>':''}</div><p class="sync" id="sync">${esc(SYNC)}</p><p class="mut" style="font-size:12px;opacity:.6">Version 7</p>`;
   document.querySelectorAll('#pd [data-t]').forEach(b=>b.onclick=()=>startTest(b.dataset.t));
   document.querySelectorAll('#pd [data-a]').forEach(b=>b.onclick=()=>kidAction(b.dataset.a,b.dataset.k,b));
   $('#addKid').onclick=addKid;$('#expB').onclick=exportCode;
@@ -1369,7 +1369,9 @@ function exportCode(){
   modal(`<h2>Code de sauvegarde</h2><p>Pour retrouver la progression sur un appareil sans compte Claude : copie ce code, puis colle-le dans « Importer » sur l’autre appareil.</p><textarea id="codeOut" readonly>${esc(code)}</textarea><p><b>Importer</b> un code venant d’un autre appareil :</p><textarea id="codeIn" placeholder="Colle le code ici"></textarea>`,'Importer le code collé',()=>{
     const raw=(($('#codeIn')||{}).value||'').trim();if(!raw)return;
     try{const o=JSON.parse(decodeURIComponent(escape(atob(raw))));let n=0;
-      for(const id in o){const r=Object.assign(def(),o[id]);P.profiles[id]=P.profiles[id]?mergeP(P.profiles[id],r):r;pushRemote(id);n++}
+      for(const k in o){const r=Object.assign(def(),o[k]),nm=(r.kid||'').toLowerCase();let id=k;if(!P.profiles[id]){const f=Object.keys(P.profiles).find(x=>(P.profiles[x].kid||'').toLowerCase()===nm);if(f)id=f}
+        const l=P.profiles[id];let m=r;if(l){const lr=Object.assign({},l,{r:r.r||0});m=mergeP(lr,r);['sp','pet','gifts','acc','seen'].forEach(x=>{const v=r[x];if(v&&(typeof v!=='object'||Object.keys(v).length))m[x]=typeof v==='object'?Object.assign({},l[x]||{},v):v})}
+        m.r=Math.max((l&&l.r)||0,r.r||0);m.u=Date.now();P.profiles[id]=m;pushRemote(id);n++}
       dedupe();saveLocal();renderParent();toast(`${n} profil${n>1?'s':''} importé${n>1?'s':''}.`)}
     catch(e){toast('Ce code ne fonctionne pas. Vérifie qu’il est complet.')}
   },{label:'Copier le code',fn:()=>{try{navigator.clipboard.writeText(code).then(()=>toast('Code copié !'),()=>toast('Sélectionne le code et copie-le.'))}catch(e){toast('Sélectionne le code et copie-le.')}}});
