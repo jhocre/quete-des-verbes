@@ -1,13 +1,9 @@
-/* Base de données (Firebase) – à remplir une seule fois.
-   Remplace null par la configuration copiée depuis la console Firebase, par exemple :
-
+// Configuration Firebase — La quête des verbes
 window.FB_CONFIG = {
-  apiKey: "AIza...",
+  apiKey: "AIzaSyBM0jk9bt6SJcIauuv0739ZZjy0D4VvI-g",
   authDomain: "quete-des-verbes.firebaseapp.com",
   projectId: "quete-des-verbes",
-  storageBucket: "quete-des-verbes.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:abc123"
+  storageBucket: "quete-des-verbes.firebasestorage.app",
+  messagingSenderId: "122031846991",
+  appId: "1:122031846991:web:1a13afc36d2051f6e89c3a"
 };
-*/
-window.FB_CONFIG = null;
