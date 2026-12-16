@@ -982,6 +982,8 @@ const canon=o=>Array.isArray(o)?'['+o.map(canon).join(',')+']':o&&typeof o==='ob
 function mergeP(a,b){
   if((a.r||0)!==(b.r||0))return clone((a.r||0)>(b.r||0)?a:b);
   const nw=(a.u||0)>=(b.u||0)?a:b,od=nw===a?b:a,n=Object.assign(def(),od,nw);
+  const emp=v=>v==null||v===''||(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length);
+  for(const k in od)if(typeof od[k]!=='boolean'&&emp(n[k])&&!emp(od[k]))n[k]=clone(od[k]);
   if(pathOf(a)===pathOf(b)){n.best=Object.assign({},od.best);for(const k in nw.best)n.best[k]=Math.max(n.best[k]||0,nw.best[k])}
   n.days=[...new Set([...(a.days||[]),...(b.days||[])])].sort().slice(-60);
   n.gifts=Object.assign({},a.gifts,b.gifts);n.seen=Object.assign({},a.seen,b.seen);
