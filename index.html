@@ -988,13 +988,13 @@ function mergeP(a,b){
   const L={};[...(a.log||[]),...(b.log||[])].forEach(x=>{if(x&&x.t)L[x.t]=x});n.log=Object.values(L).sort((x,y)=>x.t-y.t).slice(-80);
   n.u=Math.max(a.u||0,b.u||0);return n;
 }
-let DB=null,UID=null,BASE='';const WQ={};
+let DB=null,UID=null,BASE='',UNSUB=null;const WQ={};
 const FKEY='queteVerbes_famille';let FAM=null;try{FAM=localStorage.getItem(FKEY)}catch(e){}
 function pushRemote(id){
   if(!DB||!UID)return;
   const v=id==='parent'?{parent:true,pin:P.pin||'',u:P.pinU||0}:P.profiles[id];
   if(!v||(!v.u&&id!=='parent'))return;
-  WQ[id]=(WQ[id]||Promise.resolve()).then(()=>DB.doc(BASE+'/'+id).set(clone(v))).catch(()=>{});
+  WQ[id]=(WQ[id]||Promise.resolve()).then(()=>DB.doc(BASE+'/'+id).set(clone(v))).catch(e=>setSync('Erreur de la base de données ('+((e&&e.code)||'inconnue')+') : vérifie les règles Firestore.'));
 }
 function setSync(t){SYNC=t;const e=$('#sync');if(e)e.textContent=t}
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
@@ -1015,7 +1015,8 @@ async function initSync(){
       UID=uid;DB=db;BASE='data/users/'+UID;
     }
     const where=fbReady()?'synchronisée avec la base de données familiale (tous les appareils avec le même code famille)':'synchronisée avec ton compte Claude (PC et téléphone)';
-    DB.collection(BASE).onSnapshot(snap=>{
+    if(UNSUB){try{UNSUB()}catch(e){}UNSUB=null}
+    UNSUB=DB.collection(BASE).onSnapshot(snap=>{
       const live=!(snap.metadata&&snap.metadata.fromCache),ids=new Set();let ch=false;
       snap.docs.forEach(d=>{const id=d.id,raw=d.data()||{};ids.add(id);
         if(id==='parent'){if((raw.u||0)>(P.pinU||0)){P.pin=raw.pin;P.pinU=raw.u;ch=true}else if(live&&(P.pinU||0)>(raw.u||0))pushRemote('parent');return}
@@ -1025,7 +1026,7 @@ async function initSync(){
       if(live){Object.keys(P.profiles).forEach(id=>{if(!ids.has(id))pushRemote(id)});if(P.pin&&!ids.has('parent'))pushRemote('parent')}
       if(ch){const before=Object.keys(P.profiles).length;dedupe();if(st&&!st.test&&P.profiles[P.cur])useProfile(P.profiles[P.cur]);saveLocal();refresh()}
       setSync('Sauvegarde : '+where+'.');
-    },()=>setSync('Sauvegarde : sur cet appareil (la synchronisation n’a pas répondu).'));
+    },e=>setSync('Sauvegarde : sur cet appareil uniquement. Erreur base de données ('+((e&&e.code)||'inconnue')+') : vérifie les règles Firestore.'));
   }catch(e){setSync('Sauvegarde : sur cet appareil (la base de données ne répond pas).')}
 }
 function refresh(){
@@ -1337,7 +1338,9 @@ function renderParent(){
 }
 function famDialog(){
   const setF=c=>{FAM=c;try{localStorage.setItem(FKEY,c)}catch(e){}toast('Cet appareil est relié à la famille.');initSync();renderParent()};
-  if(FAM){modal(`<h2>Synchronisation</h2><p>Cet appareil est relié au code famille :</p><textarea id="famOut" readonly style="font-size:18px;height:60px;text-align:center">${esc(FAM)}</textarea><p>Sur un autre appareil : Espace parents → Synchronisation des appareils → « J’ai déjà un code », puis colle ce code.</p>`,'Fermer',null,{label:'Copier le code',fn:()=>{try{navigator.clipboard.writeText(FAM).then(()=>toast('Code copié !'),()=>toast('Sélectionne le code et copie-le.'))}catch(e){}}});return}
+  if(FAM){modal(`<h2>Synchronisation</h2><p>Cet appareil est relié au code famille :</p><textarea id="famOut" readonly style="font-size:18px;height:60px;text-align:center">${esc(FAM)}</textarea><p>Sur un autre appareil : Espace parents → Synchronisation des appareils → « J’ai déjà un code », puis colle ce code.</p><p class="mut" style="font-size:14px">État : ${esc(SYNC||'')}</p><p style="margin-top:14px"><b>Utiliser un autre code</b> (celui d’un autre appareil) :</p><input id="famIn" placeholder="Colle ici l’autre code" autocomplete="off" style="font-size:18px"><button class="reset" id="famSw" style="margin-top:8px;width:100%">Relier cet appareil à ce code</button>`,'Fermer',null,{label:'Copier le code',fn:()=>{try{navigator.clipboard.writeText(FAM).then(()=>toast('Code copié !'),()=>toast('Sélectionne le code et copie-le.'))}catch(e){}}});
+    const sw=$('#famSw');if(sw)sw.onclick=()=>{const v=(($('#famIn')||{}).value||'').trim().toLowerCase();if(v.replace(/-/g,'').length<16){toast('Ce code est trop court.');return}if(v===FAM){toast('C’est déjà le code de cet appareil.');return}$('#modal').classList.add('hidden');setF(v)};
+    return}
   modal(`<h2>Synchronisation</h2><p>Pour retrouver la progression sur tous vos appareils (PC, téléphone, tablette), reliez-les avec un même <b>code famille</b>.</p><p><b>Premier appareil</b> : crée le code.<br><b>Autres appareils</b> : colle le code reçu.</p><input id="famIn" placeholder="Colle ici un code existant" autocomplete="off" style="font-size:18px">`,'Créer un nouveau code famille',()=>{
       const a=new Uint8Array(18);crypto.getRandomValues(a);setF(Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('').replace(/(.{6})(?=.)/g,'$1-'))},
     {label:'J’ai déjà un code : relier cet appareil',fn:()=>{const v=(($('#famIn')||{}).value||'').trim().toLowerCase();if(v.replace(/-/g,'').length<16){toast('Ce code est trop court.');return}setF(v)}});
